@@ -270,6 +270,116 @@ th{font-size:13px;color:var(--titulo)}
 .sigue .k{font-size:13px;font-weight:600;color:var(--titulo)}
 .sigue .t{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.15;letter-spacing:-.01em}
 
+/* guía 03: capturas reales */
+.prueba{display:grid;gap:28px;align-items:start;margin-top:26px}
+.fig{margin:0}
+.fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--linea)}
+.fig figcaption,.cap-nota{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--suave)}
+.cap{border:1px solid var(--linea);border-radius:12px;overflow:hidden;background:var(--elevado)}
+.alt .cap{background:var(--fondo)}
+.cap-cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 16px;border-bottom:1px solid var(--linea);font-size:13px;line-height:1.4}
+.cap-cab b{font-weight:700;color:var(--titulo)}
+.cap-cab span{color:var(--suave)}
+.cap>pre{border:0;border-radius:0}
+.cap-term>pre{background:var(--tinta);color:var(--menta);line-height:1.6}
+.cap-term .c{color:#FFFFFF;font-weight:700}
+.cap-term .p{color:var(--acento)}
+.registro{list-style:none;margin:0;padding:0}
+.registro>li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 12px;padding:14px 16px;border-bottom:1px solid var(--linea)}
+.registro>li:last-child{border-bottom:0}
+.registro .n{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.15;color:var(--titulo)}
+.registro b{display:block;font-size:13px;font-weight:700;color:var(--titulo);margin-bottom:4px}
+.registro p{margin:0;font-size:15px;line-height:1.45}
+.registro pre{margin-top:6px;font-size:13px}
+.vias{display:grid;gap:22px;margin-top:10px}
+.via-t{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--titulo)}
+.cadena{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.cadena li{position:relative;background:var(--fondo);border:1px solid var(--linea);border-radius:8px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.cadena li b{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1.2}
+.cadena li span{font-size:14px;line-height:1.4;color:var(--suave)}
+.cadena li.api{background:var(--resaltado);border-color:var(--resaltado);color:var(--sobre-resaltado)}
+.cadena li.api span{color:inherit}
+.cadena li+li::before{content:"";position:absolute;width:9px;height:9px;border-top:2px solid var(--titulo);border-right:2px solid var(--titulo);left:50%;top:-16px;transform:translateX(-50%) rotate(135deg)}
+.herr{list-style:none;margin:0;padding:0}
+.herr li{display:grid;gap:3px;padding:11px 16px;border-bottom:1px solid var(--linea)}
+.herr li:last-child{border-bottom:0}
+.herr code{justify-self:start;font-size:14px}
+.herr .e{font-size:15px;line-height:1.4}
+.herr .o{font-size:13px;line-height:1.4;color:var(--suave)}
+.paso-g{display:grid;gap:28px;align-items:start;margin-top:26px}
+.paso-g h3:first-child{margin-top:0}
+.paso-g p{max-width:62ch}
+.pasos{margin:0;padding-left:1.25em;display:grid;gap:8px;font-size:16px;line-height:1.5}
+.paso-cap{display:grid;gap:14px;align-content:start}
+.paso-g .regalo>pre,.prueba .regalo>pre{background:var(--elevado)}
+.alt .paso-g .regalo>pre{background:var(--fondo)}
+.fila code{font-size:14px}
+.glosario{margin:8px 0 0;display:grid;gap:0 40px;border-top:1px solid var(--eje)}
+.glosario div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--eje);font-size:15px;line-height:1.45}
+.glosario dt{font-weight:700}
+.glosario dd{margin:0}
+
+/* guía 03: pantallas recreadas. Solo llevan texto los nombres confirmados; lo gris es relleno. */
+.pantallas{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:28px}
+.pt{display:grid;gap:12px;align-content:start}
+.pt-t{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;align-items:baseline}
+.pt-t .n{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.1;color:var(--titulo)}
+.pt-t h4{font-size:18px;line-height:1.2}
+.pt-t p{grid-column:2;margin:0;font-size:15px;line-height:1.45;color:var(--suave)}
+.ui{border:1px solid var(--eje);border-radius:10px;overflow:hidden;background:var(--fondo);font-size:13px;line-height:1.35}
+.ui-top{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--elevado);border-bottom:1px solid var(--linea)}
+.ui-top i{flex-shrink:0;width:9px;height:9px;border-radius:50%;background:var(--eje)}
+.ui-top span{margin-left:6px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui-top em{margin-left:auto;padding-left:10px;font-style:normal;font-weight:600;color:var(--suave);white-space:nowrap}
+.ui-cuerpo{padding:14px;display:grid;gap:10px;min-height:212px;align-content:start}
+.ui-cuerpo.ui-centro{justify-items:center;align-content:center}
+.ui-cuerpo.ui-abajo{align-content:end}
+.sk{display:block;height:9px;border-radius:5px;background:var(--eje);opacity:.6}
+.ui-caja{background:var(--elevado);border:1px solid var(--linea);border-radius:8px;padding:10px 12px;display:grid;gap:8px;align-content:start}
+.ui-angosta{width:min(100%,290px)}
+.ui-fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px}
+.ui-junto{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ui-junto.ui-fin{justify-self:end}
+.ui-h{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.01em;line-height:1.2}
+.ui-b{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--eje);background:var(--elevado);font-weight:600;white-space:nowrap}
+.ui-b.pri{background:var(--texto);border-color:var(--texto);color:var(--fondo)}
+.ui-b.mas{min-width:30px;padding:0;font-size:17px;line-height:1}
+.ui-foco{outline:2px solid var(--titulo);outline-offset:2px}
+.ui-m{display:inline-grid;place-items:center;flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--marca);color:var(--sobre-marca);font:700 13px/1 var(--textf)}
+.ui-2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:12px;align-items:start}
+.ui-nav{display:grid;gap:10px;padding:4px 0}
+.ui-it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;font-weight:600}
+.ui-it.sel{background:var(--resaltado);color:var(--sobre-resaltado)}
+.ui-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ui-tabs{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--linea)}
+.ui-tab{padding:4px 2px 6px;font-weight:600;border-bottom:2px solid transparent}
+.ui-tab.sel{border-color:var(--texto)}
+.ui-sel{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--eje);background:var(--elevado);font-weight:600;white-space:nowrap}
+.ui-sel::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.ui-ops{display:grid;gap:2px;justify-self:end;min-width:11.5em;background:var(--elevado);border:1px solid var(--eje);border-radius:8px;padding:4px}
+.ui-ops>span:not(.sk){padding:5px 8px;border-radius:6px}
+.ui-ops>.sel{background:var(--resaltado);color:var(--sobre-resaltado);font-weight:600}
+.ui-ops.ui-menu{justify-self:start;width:min(100%,260px)}
+.ui-sub{padding:5px 8px}
+.ui-tog{flex-shrink:0;position:relative;width:34px;height:20px;border-radius:999px;background:var(--eje)}
+.ui-tog::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--elevado)}
+.ui-tog.on{background:var(--marca)}
+.ui-tog.on::after{left:16px}
+.ui-msj{justify-self:end;max-width:88%;background:var(--resaltado);color:var(--sobre-resaltado);border-radius:12px 12px 4px 12px;padding:9px 12px}
+.ui-resp{display:grid;gap:8px;max-width:94%}
+.ui-chip{justify-self:start;padding:4px 10px;border-radius:999px;border:1px solid var(--eje);background:var(--elevado);font-family:var(--mono);overflow-wrap:anywhere}
+.ui-comp{display:flex;align-items:center;gap:10px;background:var(--elevado);border:1px solid var(--eje);border-radius:12px;padding:8px 10px}
+.ui-mas{display:inline-grid;place-items:center;flex-shrink:0;width:28px;height:28px;border-radius:8px;border:1px solid var(--eje);font-weight:700;font-size:16px;line-height:1}
+.ui-campo{display:block;min-height:32px;padding:6px 10px;border:1px solid var(--eje);border-radius:8px;background:var(--fondo);overflow-wrap:anywhere}
+.ui code{font-size:13px}
+.real{margin:0;display:grid;gap:8px;justify-items:start}
+.real img{display:block;width:100%;height:auto;border:1px solid var(--eje);border-radius:10px;background:#FFFFFF}
+.real.chico img{width:min(100%,340px)}
+.real .tag{order:-1;background:var(--marca);color:var(--sobre-marca);font-size:12px;font-weight:600;line-height:1;padding:5px 9px;border-radius:999px}
+.real figcaption{font-size:14px;line-height:1.45;color:var(--suave);max-width:62ch}
+.tip .real img{width:auto;max-width:100%}
+.tip-body .real{margin-top:18px}
+
 /* anchos */
 @media(min-width:680px){
   .portada-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
@@ -278,12 +388,28 @@ th{font-size:13px;color:var(--titulo)}
   .pie-in{grid-template-columns:auto minmax(0,1fr) auto}
 }
 @media(min-width:760px){
-  .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .posts.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tarjetas{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
   .partes{grid-template-columns:repeat(var(--np,3),minmax(0,1fr))}
   .cierre-g{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
 }
+@media(min-width:860px){
+  .pantallas{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+  .cadena{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .cadena li+li::before{left:-16px;top:50%;transform:translateY(-50%) rotate(45deg)}
+}
+@media(min-width:980px){
+  .posts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .posts.n3 .post-tapa .esc{width:120px}
+  .posts.n3 .post-tapa .esc.n12{width:160px;--sube:4px;--g:3px}
+}
 @media(min-width:900px){
+  .prueba{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:auto 1fr;grid-template-areas:"fig reg" "pro reg";gap:24px 36px}
+  .prueba .fig{grid-area:fig}
+  .prueba-reg{grid-area:reg}
+  .prueba-pro{grid-area:pro}
+  .paso-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+  .glosario{grid-template-columns:repeat(2,minmax(0,1fr))}
   .reco{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:64px}
   .g-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px}
   .dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -298,6 +424,7 @@ th{font-size:13px;color:var(--titulo)}
   .retrato{max-width:330px}
 }
 @media(max-width:600px){
+  .glosario div{grid-template-columns:1fr}
   .ficha{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
   .ficha div{padding:14px 0}
   .hito{grid-template-columns:18px minmax(0,1fr);gap:0 14px}
@@ -381,7 +508,7 @@ th{font-size:13px;color:var(--titulo)}
     <span class="etq">El blog</span>
     <h2>Guías para poner la IA a trabajar</h2>
     <p class="entrada">Cada guía cubre una línea de trabajo con IA. Están completas y son gratis: no hay versión larga escondida.</p>
-    <div class="posts">
+    <div class="posts n3">
       <article class="post">
         <div class="post-tapa sobre-marca">
           <span class="etq">Guía 01 · Contenido con IA</span>
@@ -403,11 +530,26 @@ th{font-size:13px;color:var(--titulo)}
         <div class="post-cuerpo">
           <h3><a href="#guia-02">Deja de hacerle preguntas a Claude: los prompts para ponerlo a trabajar</a></h3>
           <p>Lo que hago de verdad con Claude, contado como en un video: primero el resultado, después cómo se hace.</p>
-          <p class="llevas"><b>Cómo es:</b> doce tips, cada uno con su regalo para copiar: un prompt, una plantilla o una lista.</p>
-          <p class="fecha">Actualizada el 25 de noviembre de 2026</p>
+          <p class="llevas"><b>Cómo es:</b> doce tips en la app de Claude, cada uno con su regalo para copiar y la captura de lo que respondió mi Claude.</p>
+          <p class="fecha">Actualizada el 26 de noviembre de 2026</p>
           <a class="btn btn-marca" href="#guia-02">Leer la Guía 02</a>
         </div>
       </article>
+
+      <article class="post">
+        <div class="post-tapa sobre-marca">
+          <span class="etq">Guía 03 · Conexiones</span>
+          <div class="esc" style="--n:5" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i class="fin" style="--i:4"></i></div>
+        </div>
+        <div class="post-cuerpo">
+          <h3><a href="#guia-03">Conecta a Claude con tus herramientas, sin ser programador</a></h3>
+          <p>Pasas de copiar y pegar entre aplicaciones a tener a Claude trabajando dentro de ellas. Sin cursos: todo lo que muestro pasó de verdad en mi computador.</p>
+          <p class="llevas"><b>Cómo es:</b> cinco pasos, de Cowork a Claude Code, cada uno con su captura real y su conexión funcionando.</p>
+          <p class="fecha">Actualizada el 26 de noviembre de 2026</p>
+          <a class="btn btn-marca" href="#guia-03">Leer la Guía 03</a>
+        </div>
+      </article>
+
     </div>
     <p class="serie">Es una serie. Las próximas guías salen aquí. Para enterarte cuando salgan, <a href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">sígueme en LinkedIn</a>.</p>
   </div>
@@ -495,7 +637,7 @@ th{font-size:13px;color:var(--titulo)}
         <li class="hito hoy" data-anio="Hoy" data-titulo="Este blog">
           <div class="anio">Hoy</div><div class="eje" aria-hidden="true"></div>
           <div class="cont"><span class="tipo">Proyecto</span><h3>Este blog</h3>
-            <p>Empiezo a regalar lo que sé: una guía por cada línea de trabajo con IA. Van dos, la de <a href="#guia-01">contenido</a> y la de <a href="#guia-02">prompts</a>.</p></div>
+            <p>Empiezo a regalar lo que sé: una guía por cada línea de trabajo con IA. Van tres: la de <a href="#guia-01">contenido</a>, la de <a href="#guia-02">prompts</a> y la de <a href="#guia-03">conexiones</a>.</p></div>
         </li>
       </ol>
       <p class="reco-nota">El detalle de cada cargo está en mi <a href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">LinkedIn</a>.</p>
@@ -883,13 +1025,13 @@ th{font-size:13px;color:var(--titulo)}
 
 <header class="band g-portada sobre-marca">
   <div class="wrap">
-    <div class="g-top"><a href="#guias">Todas las guías</a><span>Actualizada el 25 de noviembre de 2026</span></div>
+    <div class="g-top"><a href="#guias">Todas las guías</a><span>Actualizada el 26 de noviembre de 2026</span></div>
     <div class="g-grid">
       <div>
         <span class="etq">Guía 02 · Prompts para Claude</span>
         <h1 tabindex="-1">Deja de hacerle preguntas a Claude: los prompts para ponerlo a trabajar</h1>
         <p class="promesa">Un prompt bueno no le pregunta a Claude: le encarga trabajo. Aquí van los prompts que uso para eso, listos para copiar. Cada uno dice qué te deja, cuándo usarlo y qué cambiarle para que sea tuyo.</p>
-        <p class="promesa q">Son prompts de alto nivel. No porque sean largos, sino porque usan lo que Claude hace mejor: contexto, estructura, criterio y herramientas. Todos salen de la documentación de Anthropic y de lo que uso cada día en mi trabajo.</p>
+        <p class="promesa q">Son prompts de alto nivel. No porque sean largos, sino porque usan lo que Claude hace mejor: contexto, estructura, criterio y herramientas. Todos salen de la documentación de Anthropic y de lo que uso cada día en mi trabajo. Y todos se escriben en la app de Claude: cada uno trae la captura de lo que respondió en mi cuenta.</p>
         <div class="botones"><a class="btn btn-claro" href="#g2-hoy">Empieza hoy: el tip 1</a><a class="btn btn-borde" href="#tips">Ver los doce tips</a></div>
       </div>
       <div>
@@ -900,9 +1042,9 @@ th{font-size:13px;color:var(--titulo)}
           <li class="paso" style="--i:2"><a href="#tip-3"><span class="sem">03</span><span class="nom">Claude conectado a tus cuentas</span></a></li>
           <li class="paso" style="--i:3"><a href="#tip-4"><span class="sem">04</span><span class="nom">Un reporte solo, cada lunes</span></a></li>
           <li class="paso" style="--i:4"><a href="#tip-5"><span class="sem">05</span><span class="nom">Que pregunte hasta tener la especificación</span></a></li>
-          <li class="paso" style="--i:5"><a href="#tip-6"><span class="sem">06</span><span class="nom">Una prueba que debe pasar</span></a></li>
+          <li class="paso" style="--i:5"><a href="#tip-6"><span class="sem">06</span><span class="nom">Que revise contra tu lista</span></a></li>
           <li class="paso" style="--i:6"><a href="#tip-7"><span class="sem">07</span><span class="nom">El revisor que no vio cómo se escribió</span></a></li>
-          <li class="paso" style="--i:7"><a href="#tip-8"><span class="sem">08</span><span class="nom">Las reglas van en un hook</span></a></li>
+          <li class="paso" style="--i:7"><a href="#tip-8"><span class="sem">08</span><span class="nom">Las reglas van en un permiso</span></a></li>
           <li class="paso" style="--i:8"><a href="#tip-9"><span class="sem">09</span><span class="nom">Documentos largos: citas primero</span></a></li>
           <li class="paso" style="--i:9"><a href="#tip-10"><span class="sem">10</span><span class="nom">Permiso de decir «no sé»</span></a></li>
           <li class="paso" style="--i:10"><a href="#tip-11"><span class="sem">11</span><span class="nom">Tres caminos y una recomendación</span></a></li>
@@ -931,13 +1073,15 @@ th{font-size:13px;color:var(--titulo)}
 <section class="band alt" id="g2-como">
   <div class="wrap">
     <span class="etq">Cómo usar esta guía</span>
-    <h2>Cada tip trae su regalo</h2>
+    <h2>Cada tip trae su regalo y su prueba</h2>
     <div class="tarjetas">
       <div class="tarjeta"><h4>Primero el resultado</h4><p>Cada tip es algo que hago de verdad con Claude, contado como lo cuento en un video: qué pasa cuando lo haces.</p></div>
-      <div class="tarjeta"><h4>Después, cómo se hace</h4><p>Tres o cuatro pasos, sin relleno. Lo que cambias para que sea tuyo está entre corchetes.</p></div>
-      <div class="tarjeta"><h4>Y el regalo, para copiar</h4><p>Un prompt, un paso a paso o una lista. Está completo: no hay versión larga escondida.</p></div>
+      <div class="tarjeta"><h4>Después, cómo se hace</h4><p>Tres o cuatro pasos, todos en la app de Claude. Lo que cambias para que sea tuyo está entre corchetes.</p></div>
+      <div class="tarjeta"><h4>El regalo, para copiar</h4><p>Un prompt, una lista o una tabla. Está completo: no hay versión larga escondida.</p></div>
+      <div class="tarjeta"><h4>Y la prueba</h4><p>La captura de lo que respondió Claude en mi cuenta con ese mismo prompt. Solo recorté o difuminé lo privado.</p></div>
     </div>
     <p style="margin-top:28px;max-width:62ch">Dos reglas. Todo lo pruebas sobre tu negocio o tu trabajo de verdad, no sobre un ejemplo inventado. Y nunca le subes a Claude datos personales de tus clientes ni datos internos de tu empresa.</p>
+    <p style="max-width:62ch">Las pruebas se corrieron el 26 de noviembre de 2026 en mi cuenta de Claude, con la memoria activada. Por eso a veces Claude habla de mi guía de voz. Las corrió Claude Code desde mi navegador, con mi permiso. Donde ves una línea punteada, salté una parte de la respuesta. Tu Claude puede responder distinto: la idea es la misma.</p>
   </div>
 </section>
 
@@ -955,56 +1099,49 @@ th{font-size:13px;color:var(--titulo)}
             <p>La diferencia no fue el modelo. Fue el contexto. Anthropic lo dice en su guía: trata a Claude como a un empleado brillante que acaba de llegar y no conoce tu negocio. En vez de explicárselo todo tú, deja que pregunte.</p>
             <span class="l">Hazlo así</span>
             <ol>
-              <li>Abre una conversación nueva y pega el prompt.</li>
+              <li>Abre un chat nuevo y pega el prompt, con lo que necesitas en la primera frase.</li>
               <li>Responde una pregunta a la vez, con datos reales de tu negocio.</li>
-              <li>Cuando Claude diga que ya tiene suficiente, pídele el texto.</li>
+              <li>Cuando te diga qué entendió, corrige lo que falte y dale el visto bueno.</li>
             </ol>
           </div>
           <div class="regalo"><span class="l">El prompt</span>
-<pre>Antes de escribir nada, entrevístame. Hazme una pregunta a la vez sobre mi negocio, a quién le vendo, cómo escribo y qué quiero lograr con este texto. No supongas nada que no te haya dicho. Cuando tengas suficiente para escribirlo bien, dime qué entendiste en cinco líneas y espera mi visto bueno antes de escribir.</pre>
+<pre>Necesito [lo que necesitas: un post, un correo, una propuesta]. Antes de escribir nada, entrevístame. Hazme una pregunta a la vez sobre mi negocio, a quién le vendo, cómo escribo y qué quiero lograr con este texto. No supongas nada que no te haya dicho. Cuando tengas suficiente para escribirlo bien, dime qué entendiste en cinco líneas y espera mi visto bueno antes de escribir.</pre>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g2-real-entrevista.webp" width="755" height="602" loading="lazy" alt="Captura real: le pido a Claude un post de LinkedIn y que me entreviste antes de escribir. Responde «Vamos una por una. Tu forma de escribir ya está en tu guía de voz» y pregunta qué vendo. Le contesto que por ahora regalo guías para armar comunidad, y pregunta a quién le hablo.">
+          <span class="tag">Captura real</span>
+          <figcaption>Una pregunta a la vez. Como mi guía de voz ya estaba en su memoria, se saltó esa parte y arrancó por el negocio.</figcaption>
+        </figure>
       </article>
 
       <article class="tip" id="tip-2">
-        <div class="tip-cab"><div class="num">2</div><h3>Tu voz en un archivo: una skill</h3></div>
+        <div class="tip-cab"><div class="num">2</div><h3>Tu voz en una página: una skill</h3></div>
         <div class="tip-body">
           <div>
-            <p class="res">Mi voz vive en un archivo. Claude lo lee antes de escribir cualquier cosa a mi nombre, y yo corrijo mucho menos.</p>
-            <p>Una skill es eso: instrucciones guardadas que Claude carga cuando la tarea las necesita, sin que se las repitas en cada conversación. La mía salió de una entrevista como la del tip 1, afinada en varias rondas con ejemplos.</p>
+            <p class="res">Mi voz cabe en una página. Claude la lee antes de escribir cualquier cosa a mi nombre, y yo corrijo mucho menos.</p>
+            <p>La página sale de tus propios textos. Le di dos míos y la estructura, y Claude armó un documento que corrijo ahí mismo. Guardada como skill, Claude la carga cuando la tarea la necesita, sin que se la repitas en cada chat.</p>
             <span class="l">Hazlo así</span>
             <ol>
-              <li>Con la entrevista del tip 1 hecha, pídele a Claude: «Escribe mi voz en una página con esta estructura», y pégale la plantilla.</li>
-              <li>Corrige lo que no suene a ti. Agrega un texto tuyo que te guste como ejemplo aprobado.</li>
-              <li>Guárdala como skill en Claude o, si no quieres enredarte todavía, en las instrucciones de tu Proyecto.</li>
+              <li>Pega el prompt con dos textos tuyos que te gusten. Solo esos: así no inventa rasgos.</li>
+              <li>Corrige en el documento lo que no suene a ti.</li>
+              <li>Guárdala como skill o, si no quieres enredarte todavía, pégala en las instrucciones de un Proyecto.</li>
               <li>Cada texto nuevo: pídelo y revísalo contra la lista «Nunca».</li>
             </ol>
           </div>
-          <div class="regalo"><span class="l">La plantilla de la skill</span>
-<pre># La voz de [tu nombre]
+          <div class="regalo"><span class="l">El prompt</span>
+<pre>Escribe mi voz en una página con esta estructura: En una frase. Quién habla y a quién. Tono, con tres rasgos y un ejemplo de frase mía cada uno. Reglas de la frase. Nunca. Llamado y cierre. Un ejemplo aprobado. Usa solo estos dos textos míos como base y no inventes rasgos que no estén en ellos.
 
-## En una frase
-Cómo le hablas a quien te lee, en una línea.
+Texto 1: «[pega un texto tuyo]»
 
-## Quién habla y a quién
-De tú o de usted. Quién es el lector. Cuándo apareces tú.
-
-## Tono
-Tres rasgos, cada uno con un ejemplo de una frase tuya.
-
-## Reglas de la frase
-Largo de las frases y de los párrafos. Signos que no usas. Cómo tratas los términos técnicos.
-
-## Nunca
-Las palabras y muletillas que no quieres ver.
-
-## Llamado y cierre
-Cómo terminas siempre.
-
-## Un ejemplo aprobado
-Un texto tuyo, completo, que suena a ti.</pre>
+Texto 2: «[pega otro]»</pre>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g2-real-voz.webp" width="1280" height="562" loading="lazy" alt="Captura real: a la izquierda, el chat donde Claude avisa que la página está lista. A la derecha, el documento «La voz de Santiago, en una página», con las secciones En una frase, Quién habla y a quién, y Tono.">
+          <span class="tag">Captura real</span>
+          <figcaption>El documento que armó con mis dos textos. En una frase: «Santiago cuenta lo que le pasó con la IA y te dice qué hacer».</figcaption>
+        </figure>
       </article>
 
       <article class="tip" id="tip-3">
@@ -1012,11 +1149,11 @@ Un texto tuyo, completo, que suena a ti.</pre>
         <div class="tip-body">
           <div>
             <p class="res">Dejé de copiar correos para pegárselos a Claude. Lo conecté a Gmail, a Drive y a Notion, y ahora le pido las cosas con los datos ya adentro.</p>
-            <p>Un conector le da a Claude permiso de leer, y a veces de actuar, en una herramienta tuya. La regla que me evita sustos: leer puede, enviar o publicar solo con mi aprobación.</p>
+            <p>Un conector le da a Claude permiso de leer, y a veces de actuar, en una herramienta tuya. En mi cuenta se llaman «Plugins». La regla que me evita sustos: leer puede, enviar o publicar solo con mi aprobación.</p>
             <span class="l">Hazlo así</span>
             <ol>
-              <li>En Claude, entra a Personalizar y luego a Conectores, y conecta la primera herramienta.</li>
-              <li>Para cada herramienta, deja «Siempre preguntar» en todo lo que envíe, publique o borre.</li>
+              <li>En el chat, toca «+» y abre «Plugins». Ahí ves los que tienes, cada uno con su interruptor. Para conectar uno nuevo, «Administrar plugins».</li>
+              <li>En cada herramienta, deja en «Preguntar siempre» todo lo que envíe, publique o borre. La <a href="#guia-03">Guía 03</a> lo muestra paso a paso.</li>
               <li>Prueba con una tarea de lectura: «Lee los últimos cinco correos de [cliente] y hazme una lista de lo que quedó pendiente».</li>
             </ol>
           </div>
@@ -1035,6 +1172,11 @@ Un texto tuyo, completo, que suena a ti.</pre>
             </table></div>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g3-real-plugins.webp" width="650" height="458" loading="lazy" alt="Captura real: el menú + del chat de Claude abierto en Plugins, con la lista de conectores y sus interruptores: Cloudflare GraphQL, ElevenLabs, Envato, Gmail, Google Drive, Higgsfield AI, Meta Ads, Metricool y Notion, y abajo Administrar plugins.">
+          <span class="tag">Captura real</span>
+          <figcaption>«+» y «Plugins» en mi chat: un interruptor por conector, y abajo «Administrar plugins».</figcaption>
+        </figure>
       </article>
 
       <article class="tip" id="tip-4">
@@ -1042,18 +1184,29 @@ Un texto tuyo, completo, que suena a ti.</pre>
         <div class="tip-body">
           <div>
             <p class="res">El lunes por la mañana ya hay un reporte esperándome: qué funcionó la semana pasada y tres ideas para esta. Yo apruebo y sigo.</p>
-            <p>Así armé el calendario de contenido en mi trabajo: el agente lo deja listo y una persona aprueba. En Claude eso se llama tarea programada. Corre en la nube, así que tu computador puede estar apagado.</p>
+            <p>Así armé el calendario de contenido en mi trabajo: el agente lo deja listo y una persona aprueba. En Claude eso es una tarea programada: corre sola el día y la hora que le digas. Antes de programarla, córrela una vez a mano. En la prueba le pegué métricas de ejemplo; la tarea programada las lee sola con un conector, como en el tip 3.</p>
             <span class="l">Hazlo así</span>
             <ol>
-              <li>Escribe el prompt como si fuera para una persona nueva: qué leer, qué entregar y en qué formato.</li>
-              <li>Córrelo una vez a mano. Si el resultado sirve, escribe <code>/schedule</code> en esa misma conversación y escoge el día y la hora.</li>
-              <li>En los conectores que use, permite el acceso para todas las corridas programadas. Lo que publique o envíe, nunca sin tu aprobación.</li>
+              <li>Pega el prompt en un chat, con las métricas de la semana. Si el resultado no sirve, ajústalo ahí.</li>
+              <li>En la barra lateral, entra a «Programadas», toca «Nueva tarea» y escoge «Crear con Claude».</li>
+              <li>Dale el mismo prompt y dile cuándo: cada lunes, temprano.</li>
+              <li>Lo que publique o envíe, nunca sin tu aprobación: el prompt lo dice y tú revisas el borrador.</li>
             </ol>
+            <figure class="real chico">
+              <img src="fotos/g2-real-programadas.webp" width="238" height="103" loading="lazy" alt="Captura real: el botón Nueva tarea de Programadas, abierto, con dos opciones: Crear con Claude y Configurar manualmente.">
+              <span class="tag">Captura real</span>
+              <figcaption>«Nueva tarea», en «Programadas».</figcaption>
+            </figure>
           </div>
           <div class="regalo"><span class="l">El prompt de la tarea</span>
 <pre>Cada lunes: lee las métricas de la semana pasada en [Metricool o la hoja donde las guardo]. Dime en tres líneas qué funcionó y qué no, con el dato que lo respalda. Propón tres piezas para esta semana, cada una con su gancho en una frase y el formato. Déjalo como borrador en [Notion o el documento]: yo apruebo antes de publicar. No publiques nada.</pre>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g2-real-borrador.webp" width="755" height="764" loading="lazy" alt="Captura real: le paso a Claude métricas de ejemplo de un reel, un carrusel y un post. Responde qué funcionó y qué no, con el dato al lado de cada conclusión, propone tres piezas para esta semana como borrador y cierra: «No publiqué ni programé nada. Cuando apruebes, te escribo los textos completos con tu voz».">
+          <span class="tag">Captura real</span>
+          <figcaption>La corrida a mano, con métricas de ejemplo. Cada conclusión trae su dato, y todo queda en borrador: «No publiqué ni programé nada».</figcaption>
+        </figure>
       </article>
 
       <article class="tip" id="tip-5">
@@ -1061,106 +1214,115 @@ Un texto tuyo, completo, que suena a ti.</pre>
         <div class="tip-body">
           <div>
             <p class="res">Cuando no tengo claro lo que quiero, no lo pienso yo solo primero. Le pido a Claude que me entreviste hasta que pueda escribir la especificación, y después construye eso, no la versión más pequeña que cumple.</p>
-            <p>Es la misma idea del tip 1, llevada a construir cosas: Claude hace preguntas de opción múltiple sobre lo que no has decidido, y no para hasta que las respuestas suman una especificación. Anthropic lo recomienda tal cual para Claude Code.</p>
+            <p>Es la misma idea del tip 1, llevada a construir cosas: una página, un formulario, un proceso. Claude te pregunta lo que no has decidido, con opciones para tocar, y no para hasta que las respuestas suman una especificación. Anthropic lo recomienda tal cual.</p>
             <span class="l">Hazlo así</span>
             <ol>
               <li>Pega el prompt con lo que quieres construir.</li>
-              <li>Responde las preguntas. Si una no te importa, dilo: eso también es una decisión.</li>
-              <li>Cuando exista <code>SPEC.md</code>, abre una conversación nueva y construye desde ese archivo. Empiezas limpio y con una definición de «terminado» escrita.</li>
-              <li>Guarda el archivo: es contra lo que revisa el tip 7.</li>
+              <li>Responde tocando una opción, o escribe la tuya. Si una no te importa, dilo: eso también es una decisión.</li>
+              <li>Cuando escriba la especificación en un documento, léela antes de construir nada. Guárdala: es contra lo que revisa el tip 7.</li>
             </ol>
           </div>
           <div class="regalo"><span class="l">El prompt</span>
-<pre>Quiero [lo que quieres construir], pero no lo tengo pensado. Entrevístame hasta que puedas escribir la especificación completa: qué hace, qué queda por fuera, los casos raros y cómo sabemos que quedó bien. Hazme preguntas de opción múltiple cuando puedas. Al final escríbela en SPEC.md.</pre>
+<pre>Quiero [lo que quieres construir], pero no lo tengo pensado. Entrevístame hasta que puedas escribir la especificación completa: qué hace, qué queda por fuera, los casos raros y cómo sabemos que quedó bien. Hazme preguntas de opción múltiple cuando puedas. Al final escríbela en un documento.</pre>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g2-real-preguntas.webp" width="755" height="434" loading="lazy" alt="Captura real: Claude responde con tres preguntas a la vez, cada una con opciones para tocar. ¿De qué es el canal?: Mi marca personal (IA sin enredos), una opción difuminada y Otro proyecto. ¿En qué estado está?: Canal de WhatsApp, ya creado; Canal de WhatsApp, por crear; Es un grupo o comunidad; No sé cuál me conviene. ¿Qué tiene que lograr la página?: Que se unan, sin pedir datos; Que dejen sus datos y luego se unan; Recomiéndame tú.">
+          <span class="tag">Captura real</span>
+          <figcaption>Le pedí una página para inscribirse a mi canal de WhatsApp. Respondió con tres preguntas y sus opciones. Difuminé una con el nombre de otro proyecto mío.</figcaption>
+        </figure>
       </article>
 
       <article class="tip" id="tip-6">
-        <div class="tip-cab"><div class="num">6</div><h3>Déjalo trabajar, pero con una prueba que debe pasar</h3></div>
+        <div class="tip-cab"><div class="num">6</div><h3>Que revise contra tu lista antes de entregar</h3></div>
         <div class="tip-body">
           <div>
-            <p class="res">Claude Code me dice «listo» y yo le creo, porque antes de decirlo corrió la prueba. Si no tiene nada que correr, «listo» es solo una opinión.</p>
-            <p>Claude se detiene cuando el trabajo parece terminado. Dale algo que devuelva pasa o falla (una prueba, un build, un script que compara la salida) y cierra el ciclo solo: cambia, corre, lee el error, corrige y vuelve a correr. Así lo dejo trabajando sin interrumpirlo.</p>
+            <p class="res">Claude me dice «listo» y le creo, porque antes de decirlo revisó el texto contra mi lista. Si no tiene contra qué revisar, «listo» es solo una opinión.</p>
+            <p>Claude se detiene cuando el trabajo parece terminado. Dale una lista de lo que tiene que cumplir, en puntos que se respondan con sí o no, y pídele que te muestre cuál cumple y cuál no. En la prueba, su propio borrador falló en un punto y lo corrigió antes de entregármelo.</p>
             <span class="l">Hazlo así</span>
             <ol>
-              <li>Escribe un <code>CLAUDE.md</code> corto en tu proyecto, con los comandos para probar. Es el archivo que Claude Code lee en cada sesión: solo lo que no puede ver en el código.</li>
-              <li>En el prompt, díselo: «corre las pruebas después y sigue hasta que pasen».</li>
-              <li>Pídele evidencia: el comando que corrió y su salida. «Todas las pruebas pasan», sin la salida, no dice nada.</li>
-              <li>Si la prueba no puede fallar nunca, vuélvela un hook (tip 8).</li>
+              <li>Escribe tu lista: lo que todo texto tuyo tiene que cumplir.</li>
+              <li>Pega el prompt con la lista. Pide el resultado punto por punto, no un «todo bien».</li>
+              <li>Mira lo que corrigió: ahí ves lo que hace cuando no tiene la lista.</li>
+              <li>La lista también te revisa a ti. La mía pedía terminar con «Guárdalo. Ahora te toca a ti.», y mi guía de voz pone la firma después. Claude siguió la lista y quitó la firma. Lo encontró el revisor del tip 7.</li>
             </ol>
           </div>
-          <div class="regalo"><span class="l">El CLAUDE.md mínimo (ejemplo)</span>
-<pre># Comandos
-- Instalar: pnpm install
-- Una sola prueba: pnpm vitest run ruta/al/archivo.test.ts
-- Tipos: pnpm tsc --noEmit
-
-# Convenciones
-- Usa los helpers de errores de src/lib/errors.ts, nunca strings sueltos
-
-# Cuidado
-- Las pruebas de integración necesitan DATABASE_URL, mira .env.example</pre>
-            <span class="l">La frase que lo deja trabajando</span>
-<pre>Haz el cambio. Después corre `pnpm vitest run tests/auth` y sigue hasta que pase. Cuando termines, muéstrame el comando que corriste y su salida, no un resumen.</pre>
+          <div class="regalo"><span class="l">El prompt</span>
+<pre>Escribe [lo que necesitas]. Antes de entregármelo, revísalo contra esta lista y muéstrame cuál cumple y cuál no: [tu lista, numerada]. Si algo no cumple, corrígelo antes de entregar.</pre>
+            <span class="l">Mi lista, tal cual la usé</span>
+<pre>1) de tú; 2) frases cortas y sin signos de exclamación; 3) sin cifras ni estadísticas; 4) tres viñetas con ✅; 5) termina con «Guárdalo. Ahora te toca a ti.»; 6) no usa «revolucionario», «potencia tu negocio» ni «desbloquea».</pre>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g2-real-lista.webp" width="755" height="561" loading="lazy" alt="Captura real: pido un post de LinkedIn y que lo revise contra una lista de seis puntos. Claude responde «Revisé el post contra tu lista. En el borrador solo fallaba el punto 5, y ya está corregido», con una tabla regla por regla. En el punto 5: «No cumplía. El borrador seguía tu guía de voz y cerraba con tu firma. La quité».">
+          <span class="tag">Captura real</span>
+          <figcaption>Revisó su propio borrador y corrigió el único punto que fallaba. Para cumplirlo quitó mi firma, y eso lo encuentra el tip 7.</figcaption>
+        </figure>
       </article>
 
       <article class="tip" id="tip-7">
         <div class="tip-cab"><div class="num">7</div><h3>El revisor que no vio cómo se escribió</h3></div>
         <div class="tip-body">
           <div>
-            <p class="res">Nada sale a nombre de la empresa sin pasar por un revisor que no vio cómo se escribió. El que escribe siempre se convence de lo que escribió. El revisor no.</p>
-            <p>En Claude Code eso es un subagente: una conversación aparte, con su propia memoria, que recibe el texto o el cambio y lo compara contra algo escrito. En mi agente de contenido, el revisor compara contra el manual de marca; en código, contra la especificación del tip 5.</p>
+            <p class="res">Nada sale a mi nombre sin pasar por un revisor que no vio cómo se escribió. El que escribe siempre se convence de lo que escribió. El revisor no.</p>
+            <p>En la app, el revisor es un chat nuevo: no vio la conversación donde se escribió el texto. Le pegas tus reglas y el texto, y le pides solo lo que rompe una regla. Le pasé el post del tip 6 con las reglas de mi guía de voz. Encontró una sola falla: la firma que el escritor quitó para cumplir la lista.</p>
             <span class="l">Hazlo así</span>
             <ol>
-              <li>Escribe el revisor como un archivo corto: qué revisa, contra qué y qué reporta.</li>
-              <li>Dale solo lectura. Un revisor que puede editar termina reescribiendo.</li>
-              <li>Dile que omita el estilo. Un revisor al que le pides problemas siempre encuentra alguno; si corriges todos, llenas el texto de parches.</li>
-              <li>Tú apruebas lo que el revisor dejó pasar. Esa parte no se delega.</li>
+              <li>Abre un chat nuevo. Que no vea cómo se escribió el texto.</li>
+              <li>Si tienes la memoria activada, dile que no busque en chats anteriores. Si lee la conversación donde se escribió, deja de ser un revisor que no vio nada.</li>
+              <li>Dile que omita el estilo y que no reescriba. Un revisor al que le pides problemas siempre encuentra alguno; si corriges todos, llenas el texto de parches.</li>
+              <li>Tú decides qué corriges. Esa parte no se delega.</li>
             </ol>
-            <p>Y se lo pides así: «Que el revisor compare el guion contra el manual de marca y me diga qué falta».</p>
           </div>
-          <div class="regalo"><span class="l">El revisor (guárdalo en <code>.claude/agents/revisor.md</code>)</span>
-<pre>---
-name: revisor
-description: Revisa un texto o un cambio contra el manual de marca y la especificación. Úsalo antes de publicar o de abrir el PR.
-tools: Read, Grep, Glob
----
-Revisas algo que no escribiste tú. Compara lo que te dan con el manual de marca y con la especificación.
-Reporta solo lo que afecta el resultado: un dato sin fuente, una promesa que no se cumple, una regla del manual rota.
-Omite el estilo. No reescribas: señala y explica cada hallazgo en una línea.</pre>
+          <div class="regalo"><span class="l">El revisor</span>
+<pre>Revisas un texto que no escribiste tú. Compáralo solo con las reglas de abajo: no busques en chats anteriores ni en la memoria. Reporta solo lo que rompe una regla: la frase exacta y la regla que rompe, un hallazgo por línea. Omite el estilo y no reescribas el texto. Si no rompe ninguna, dilo.
+
+&lt;reglas&gt;
+[tus reglas, numeradas]
+&lt;/reglas&gt;
+
+&lt;texto&gt;
+[el texto]
+&lt;/texto&gt;</pre>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g2-real-revisor.webp" width="755" height="412" loading="lazy" alt="Captura real: en un chat nuevo pego el prompt del revisor, mis reglas y el post. Claude responde con un solo hallazgo: «Guárdalo. Ahora te toca a ti.» — Regla 5: debajo de este cierre falta la firma «Soy Santiago. Ayudo a equipos a trabajar con IA sin enredarse.»">
+          <span class="tag">Captura real</span>
+          <figcaption>Un chat nuevo, mis reglas y el post del tip 6. Un solo hallazgo, y era cierto: faltaba mi firma.</figcaption>
+        </figure>
       </article>
 
       <article class="tip" id="tip-8">
         <div class="tip-cab"><div class="num">8</div><h3>Las reglas que no pueden fallar no van en el prompt</h3></div>
         <div class="tip-body">
           <div>
-            <p class="res">Mi agente contable no escribe nada en los libros sin que una persona apruebe. Eso no es una frase en el prompt: es un hook. Claude no decide si la cumple, porque no es Claude quien la ejecuta.</p>
-            <p>Hay reglas que Claude cumple casi siempre. Para las que «casi» no sirve, escribirlas en mayúsculas no ayuda: se ponen donde Claude no decide. En Claude Code son los hooks (algo tuyo que corre antes o después de cada acción) y las reglas de permisos (lo que puede y no puede tocar).</p>
+            <p class="res">Mi agente contable no escribe nada en los libros sin que una persona apruebe. Esa regla no vive en el prompt. Vive donde Claude no decide.</p>
+            <p>Hay reglas que Claude cumple casi siempre. Para las que «casi» no sirve, escribirlas en mayúsculas no ayuda: van en un permiso. En la app hay dos: el de cada herramienta de un conector y el «Modo de permisos» del chat.</p>
             <span class="l">Hazlo así</span>
             <ol>
-              <li>Separa tus reglas en dos: las preferencias van en <code>CLAUDE.md</code>; las que no admiten excepción van en un hook o en una regla de permisos.</li>
-              <li>No escribas el hook tú: pídeselo. «Escribe un hook que bloquee cualquier edición en la carpeta migrations» funciona, y <code>/hooks</code> te muestra el resultado.</li>
-              <li>Lo que Claude nunca debe leer (claves, <code>.env</code>) va en una regla de <code>deny</code>: aplica en todos los modos.</li>
-              <li>Mantén pocas. Cada hook se dispara alguna vez cuando no debe, y alguien lo mantiene.</li>
+              <li>Separa tus reglas en dos. Las preferencias van en el prompt o en tu Proyecto. Las que no admiten excepción van en un permiso.</li>
+              <li>En cada conector, lo que envía, publica o borra va en «Preguntar siempre». Lo que nunca debe hacer, en «Bloqueado».</li>
+              <li>En el chat, abajo a la derecha, está el «Modo de permisos». En «Manual», Claude te pregunta antes de usar una herramienta nueva o abrir un sitio nuevo.</li>
+              <li>Mantén pocas. Si todo te pide aprobación, terminas aprobando sin leer.</li>
             </ol>
+            <figure class="real chico">
+              <img src="fotos/g3-real-modo.webp" width="306" height="239" loading="lazy" alt="Captura real: el menú Modo de permisos con dos opciones. Manual: Claude pregunta antes de usar nuevas herramientas o abrir sitios nuevos. Automático, seleccionado: Claude funciona de forma autónoma y hace una pausa para preguntar si algo parece inseguro.">
+              <span class="tag">Captura real</span>
+              <figcaption>El «Modo de permisos» de mi chat: «Manual» o «Automático».</figcaption>
+            </figure>
           </div>
-          <div class="regalo"><span class="l">Dos reglas que no fallan (en <code>.claude/settings.json</code>)</span>
-<pre>{
-  "permissions": {
-    "deny": ["Read(./.env)", "Read(./.env.local)", "Read(./secrets/**)"]
-  },
-  "hooks": {
-    "Stop": [
-      { "hooks": [ { "type": "command", "command": "pnpm tsc --noEmit 1>&amp;2 || exit 2" } ] }
-    ]
-  }
-}</pre>
-            <p>La primera impide que Claude lea tus claves, aunque lo intente con <code>cat</code>. La segunda corre tu chequeo cada vez que Claude intenta terminar: si falla, Claude recibe el error y sigue trabajando hasta que pase.</p>
+          <div class="regalo"><span class="l">Dónde va cada regla</span>
+            <div class="scroll"><table class="stack">
+              <thead><tr><th>La regla</th><th>Dónde va</th></tr></thead>
+              <tbody>
+                <tr><td data-l="La regla">El tono, el largo y el formato</td><td data-l="Dónde va">En el prompt o en las instrucciones de tu Proyecto</td></tr>
+                <tr><td data-l="La regla">Nada se publica sin mi visto bueno</td><td data-l="Dónde va">El permiso de esa herramienta, en «Preguntar siempre»</td></tr>
+                <tr><td data-l="La regla">Nada le llega a un cliente sin mi visto bueno</td><td data-l="Dónde va">El permiso de enviar, en «Preguntar siempre»</td></tr>
+                <tr><td data-l="La regla">Nunca borra</td><td data-l="Dónde va">El permiso de borrar, en «Bloqueado»</td></tr>
+                <tr><td data-l="La regla">Que pregunte antes de usar algo nuevo</td><td data-l="Dónde va">El «Modo de permisos», en «Manual»</td></tr>
+              </tbody>
+            </table></div>
           </div>
         </div>
       </article>
@@ -1170,11 +1332,11 @@ Omite el estilo. No reescribas: señala y explica cada hallazgo en una línea.</
         <div class="tip-body">
           <div>
             <p class="res">El asistente que construí para un ministerio responde citando la ley. No es magia: primero busca las citas, después concluye. Con cualquier documento largo puedes hacer lo mismo.</p>
-            <p>Anthropic lo documenta así: el documento va arriba y la pregunta al final, y para textos largos pides las citas relevantes antes de la tarea. Así Claude se concentra en lo que importa e ignora el resto.</p>
+            <p>Anthropic lo documenta así: el documento va arriba y la pregunta al final, y para textos largos pides las citas antes de la respuesta. Lo probé con mi propia Guía 01. Le pregunté cuántas horas pide y cuánta plata hay que tener lista. Citó las frases exactas y me mostró algo que yo no había visto: mi guía no dice cuánto cuestan Claude Pro ni Coursera Plus.</p>
             <span class="l">Hazlo así</span>
             <ol>
+              <li>Adjunta el archivo con «+» y «Subir o agregar archivos», o pega el texto dentro de la etiqueta.</li>
               <li>El documento primero, la pregunta de último.</li>
-              <li>Si son varios, cada uno en su etiqueta <code>&lt;documento&gt;</code> con su nombre. Si adjuntas los archivos en vez de pegarlos, el prompt es el mismo sin las etiquetas.</li>
               <li>Pide las citas textuales dentro de <code>&lt;citas&gt;</code> y la respuesta aparte.</li>
               <li>Si la respuesta no está en el documento, que lo diga.</li>
             </ol>
@@ -1191,6 +1353,11 @@ Primero, busca en los documentos las partes que responden a mi pregunta y cópia
 Mi pregunta: [la pregunta]</pre>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g2-real-citas.webp" width="755" height="690" loading="lazy" alt="Captura real: Claude copia ocho citas textuales de la Guía 01 dentro de citas y después responde. Horas: la guía pide de 6 a 8 horas por semana. Plata: la única cifra son unos 25 dólares para la pauta de prueba de la fase 5; la guía pide Claude Pro y dice que los demás cursos vienen con Coursera Plus, pero no da el precio de ninguno de los dos.">
+          <span class="tag">Captura real</span>
+          <figcaption>Primero las citas, después la respuesta, y cada dato con su número de cita. Al final, lo que yo no había visto: mi guía no da esos precios.</figcaption>
+        </figure>
       </article>
 
       <article class="tip" id="tip-10">
@@ -1198,11 +1365,11 @@ Mi pregunta: [la pregunta]</pre>
         <div class="tip-body">
           <div>
             <p class="res">Claude no inventa por maldad. Inventa cuando le pides algo que no sabe y no le diste permiso de decir «no sé». Dale el permiso. Mi regla: un dato sin fuente no entra a un texto mío.</p>
-            <p>Anthropic lo pone en una línea: si los datos no alcanzan para concluir, que lo diga en vez de especular. Eso solo baja las invenciones.</p>
+            <p>Anthropic lo pone en una línea: si los datos no alcanzan para concluir, que lo diga en vez de especular. Eso solo baja las invenciones. Le pregunté cuántos negocios de Cartago usan IA hoy. Respondió «No lo sé y no puedo verificarlo», y separó lo que sabe con fuente, lo que no sabe y lo que supone.</p>
             <span class="l">Hazlo así</span>
             <ol>
               <li>Pon el prompt en las instrucciones de tu Proyecto, para no repetirlo.</li>
-              <li>Pruébalo: pídele cinco datos de tu sector con cifras. Verifica tres en internet y marca cuáles inventó o no podía saber. Es el día 3 de la Guía 01.</li>
+              <li>Pruébalo con una pregunta de tu sector que pida cifras. Abre las fuentes que te dé. Es el día 3 de la Guía 01.</li>
               <li>Lo que venga marcado como aproximado, lo verificas tú antes de publicarlo.</li>
             </ol>
           </div>
@@ -1210,6 +1377,11 @@ Mi pregunta: [la pregunta]</pre>
 <pre>Cuando te pida datos, cifras o fechas: si no estás seguro, di «no lo sé» o «no puedo verificarlo» en vez de completar. Separa lo que sabes de lo que supones. Si un dato viene de un documento que te di, cítalo; si viene de tu memoria, márcalo como aproximado. Nunca inventes una cifra, un nombre ni una fuente para que la respuesta se vea completa.</pre>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g2-real-no-se.webp" width="755" height="379" loading="lazy" alt="Captura real: a la pregunta «¿Cuántos negocios de Cartago usan IA hoy?», Claude responde «No lo sé y no puedo verificarlo. No encontré ninguna cifra pública que lo mida para Cartago». Después separa Lo que sé, con fuente; Lo que no sé; y Lo que supongo, sin verificar.">
+          <span class="tag">Captura real</span>
+          <figcaption>Primero el «no lo sé». Después, lo que sabe con fuente, lo que no sabe y lo que supone. La línea punteada salta el resto de lo que sabe con fuente.</figcaption>
+        </figure>
       </article>
 
       <article class="tip" id="tip-11">
@@ -1217,18 +1389,23 @@ Mi pregunta: [la pregunta]</pre>
         <div class="tip-body">
           <div>
             <p class="res">Cuando le pido a Claude «qué hago», me da una lista. Cuando le pido tres caminos y que me recomiende uno con el porqué, me da una decisión.</p>
-            <p>Es la diferencia entre preguntarle y ponerlo a trabajar. Los caminos tienen que ser distintos de verdad, no tres versiones del mismo, y la recomendación tiene que decir qué tendría que ser cierto para que funcione.</p>
+            <p>Es la diferencia entre preguntarle y ponerlo a trabajar. Los caminos tienen que ser distintos de verdad, no tres versiones del mismo, y cada uno tiene que decir qué tendría que ser verdad para que funcione. Lo probé con mi blog: antes de recomendar, me hizo dos preguntas con opciones. Con mis respuestas, me recomendó concentrarme en una sola red.</p>
             <span class="l">Hazlo así</span>
             <ol>
-              <li>Dale el contexto de la decisión: qué está en juego, qué restricciones tienes, qué ya descartaste.</li>
+              <li>Empieza por el contexto: qué está en juego, qué límites tienes, qué ya descartaste.</li>
               <li>Pega el prompt.</li>
-              <li>Si te pide un dato, dáselo antes de leer la recomendación.</li>
+              <li>Si te pregunta algo, respóndele antes de leer la recomendación: tus respuestas cambian el camino.</li>
             </ol>
           </div>
           <div class="regalo"><span class="l">El prompt</span>
-<pre>Dame tres caminos distintos para [la decisión], no variaciones del mismo. Para cada uno: qué gano, qué pierdo y qué tendría que ser verdad para que funcione. Después recomiéndame uno y dime por qué, en tres frases. Si te falta un dato para decidir, pregúntamelo antes de responder.</pre>
+<pre>Contexto: [tu situación, tus límites, lo que ya descartaste]. Dame tres caminos distintos para [la decisión], no variaciones del mismo. Para cada uno: qué gano, qué pierdo y qué tendría que ser verdad para que funcione. Después recomiéndame uno y dime por qué, en tres frases. Si te falta un dato para decidir, pregúntamelo antes de responder.</pre>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g2-real-caminos.webp" width="755" height="716" loading="lazy" alt="Captura real: le doy el contexto de mi blog y le pido tres caminos. Antes de responder, Claude escribe «Antes de recomendarte uno, hay dos datos que cambian cuál elegiría» y pregunta qué quiero que haga un emprendedor después de encontrar mis guías (Que me siga) y qué red me trae más gente (Ninguna destaca). Al final, Mi recomendación: el camino 3, en Instagram.">
+          <span class="tag">Captura real</span>
+          <figcaption>Primero dos preguntas, después la decisión. La línea punteada salta los tres caminos completos.</figcaption>
+        </figure>
       </article>
 
       <article class="tip" id="tip-12">
@@ -1236,7 +1413,7 @@ Mi pregunta: [la pregunta]</pre>
         <div class="tip-body">
           <div>
             <p class="res">Claude construye la versión más pequeña que cumple con lo que pediste. No por flojo: porque no sabe cuánto esperabas. Dos palabras lo cambian.</p>
-            <p>Anthropic lo explica en la guía de Claude Code: Claude lee una petición de forma conservadora, y «sé ambicioso» le dice el alcance, que solo tú conoces. Funciona igual para un texto, una hoja de cálculo o una presentación.</p>
+            <p>Anthropic lo explica en su guía: Claude lee una petición de forma conservadora, y «sé ambicioso» le dice el alcance, que solo tú conoces. Le pedí el mensaje de bienvenida de mi canal de WhatsApp. No me dio un saludo: me dio lo que llega cada semana, cómo pedir el próximo video, las reglas y un primer paso para hoy.</p>
             <span class="l">Hazlo así</span>
             <ol>
               <li>Di qué incluye la versión completa: los casos raros, el flujo entero, lo que sigue después.</li>
@@ -1245,10 +1422,15 @@ Mi pregunta: [la pregunta]</pre>
             </ol>
           </div>
           <div class="regalo"><span class="l">Dos ejemplos</span>
-<pre>Construye la página de ajustes a partir del boceto. Sé ambicioso: estados vacíos y de error, el flujo de guardar conectado, navegación con teclado, no solo el diseño.</pre>
+<pre>Escribe el mensaje de bienvenida de [tu canal o tu comunidad] para la gente que llega desde [de dónde llega]. Sé ambicioso: incluye qué van a recibir cada semana, cómo pedir el tema del próximo [video o contenido], las reglas y el primer paso que pueden hacer hoy, no solo un saludo.</pre>
 <pre>Escribe la propuesta para [cliente]. Sé ambicioso: incluye el ejemplo con sus números, la objeción más común y cómo la respondo, y el siguiente paso con fecha, no solo la idea.</pre>
           </div>
         </div>
+        <figure class="real">
+          <img src="fotos/g2-real-ambicioso.webp" width="755" height="886" loading="lazy" alt="Captura real: pido el mensaje de bienvenida de mi canal de WhatsApp con «Sé ambicioso». Claude lo escribe completo: arranca con «¿Sabes qué hacía yo con las guías de IA? Coleccionarlas», lista lo que llega cada día de la semana, las reglas del canal y el primer paso de hoy, con un prompt para pegar.">
+          <span class="tag">Captura real</span>
+          <figcaption>Lo que llega cada semana, las reglas y un primer paso para hoy. La línea punteada salta un tramo del mensaje: ahí explica cómo pedir el próximo video.</figcaption>
+        </figure>
       </article>
 
     </div>
@@ -1282,15 +1464,586 @@ Mi pregunta: [la pregunta]</pre>
     <ul class="fuentes">
       <li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Prompting best practices</a>: contexto, ejemplos, etiquetas, documentos largos y citas, autoverificación.</li>
       <li>Anthropic, <a href="https://claude.com/resources/articles/best-practices-for-prompt-engineering" rel="noopener">Best practices for prompt engineering for 2026</a>: instrucciones claras, encadenar prompts, permiso de decir «no sé».</li>
-      <li>Anthropic, <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>: la entrevista hasta la especificación, CLAUDE.md, el chequeo que debe pasar, hooks y reglas de permisos, el revisor, «sé ambicioso».</li>
+      <li>Anthropic, <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>: la entrevista hasta la especificación, la revisión antes de entregar, las reglas que van en un permiso, el revisor aparte y «sé ambicioso». Aquí van llevados a la app.</li>
       <li>Centro de ayuda de Claude, <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" rel="noopener">Get started with Claude Cowork</a>: Proyectos, conectores, modos y tareas programadas.</li>
+      <li>Las capturas: mi cuenta de Claude, el 26 de noviembre de 2026.</li>
     </ul>
   </div>
 </section>
 
 <nav class="band sigue-b" aria-label="Sigue leyendo">
   <div class="wrap sigue">
-    <a href="#guia-01"><span class="k">¿Empiezas de cero? La Guía 01</span><span class="t">De cero a tu propio agente de contenido en 14 semanas</span></a>
+    <a href="#guia-03"><span class="k">Sigue con la Guía 03</span><span class="t">Conecta a Claude con tus herramientas, sin ser programador</span></a>
+    <a href="#recorrido"><span class="k">Quién escribe</span><span class="t">Mi recorrido, de Cartago a Montreal</span></a>
+  </div>
+</nav>
+
+</article>
+
+<article id="guia-03" data-view hidden>
+
+<header class="band g-portada sobre-marca">
+  <div class="wrap">
+    <div class="g-top"><a href="#guias">Todas las guías</a><span>Actualizada el 26 de noviembre de 2026</span></div>
+    <div class="g-grid">
+      <div>
+        <span class="etq">Guía 03 · Conexiones</span>
+        <h1 tabindex="-1">Conecta a Claude con tus herramientas, sin ser programador</h1>
+        <p class="promesa">Pasas de copiar y pegar entre aplicaciones a tener a Claude trabajando dentro de ellas. Son cinco pasos, y cada uno termina en una conexión que funciona.</p>
+        <p class="promesa q">Aquí no hay cursos. Todo pasó de verdad en mi computador el 26 de noviembre de 2026: los comandos, las respuestas, la imagen y las capturas del chat. Solo las pantallas de «Personalizar» están recreadas.</p>
+        <div class="botones"><a class="btn btn-claro" href="#g3-hoy">Empieza hoy: el paso 1</a><a class="btn btn-borde" href="#g3-prueba">Ver la prueba</a></div>
+      </div>
+      <div>
+        <p class="mapa-t">El mapa: cinco pasos. Cada uno abre una capa de la conexión.</p>
+        <ol class="mapa">
+          <li class="paso activa" style="--i:0"><a href="#paso-1"><span class="sem">Paso 1</span><span class="nom">Cowork: conecta con clics <span class="hoy">· empieza aquí</span></span><span class="ent">Te llevas tu primer conector funcionando</span></a></li>
+          <li class="paso" style="--i:1"><a href="#paso-2"><span class="sem">Paso 2</span><span class="nom">MCP: lo que hay dentro de un conector</span><span class="ent">Sabes leer qué puede hacer antes de darle permiso</span></a></li>
+          <li class="paso" style="--i:2"><a href="#paso-3"><span class="sem">Paso 3</span><span class="nom">La API: la puerta de todo lo demás</span><span class="ent">Tu primera llamada, y sabes leer la respuesta</span></a></li>
+          <li class="paso" style="--i:3"><a href="#paso-4"><span class="sem">Paso 4</span><span class="nom">La terminal, sin miedo</span><span class="ent">Seis comandos para moverte</span></a></li>
+          <li class="paso" style="--i:4"><a href="#paso-5"><span class="sem">Paso 5</span><span class="nom">Claude Code: el agente en tus archivos</span><span class="ent">Instalado, en tu carpeta y con tus conectores</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="g3-prueba">
+  <div class="wrap">
+    <span class="etq">La prueba</span>
+    <h2>Esta imagen la hizo Claude con mi Higgsfield</h2>
+    <p class="entrada">Yo no abrí Higgsfield. Le dije a Claude Code que la creara, y él hizo el resto: miró qué modelos tenía, escogió uno, escribió el prompt y corrió el comando. A mí me quedó aprobar.</p>
+    <div class="prueba">
+      <figure class="fig">
+        <img src="fotos/guia-03-conexion.webp" width="1600" height="1062" alt="Un conector verde vivo a punto de entrar al último puerto libre de un bloque esmeralda que ya tiene varios cables conectados">
+        <figcaption>Hecha con IA: GPT Image 2.6, en Higgsfield. Me costó 2 créditos.</figcaption>
+      </figure>
+      <div class="prueba-reg">
+        <div class="cap">
+          <div class="cap-cab"><b>El registro de lo que pasó</b><span>26 de noviembre de 2026</span></div>
+          <ol class="registro">
+            <li><span class="n">1</span><div><b>Lo que le escribí a Claude Code</b><p>«Utiliza Higgsfield, que ya está conectado a esta cuenta de Claude, si quieres crear imágenes. Hazlo 100 % real.»</p></div></li>
+            <li><span class="n">2</span><div><b>Claude consultó el conector</b><p>Llamó a la herramienta <code>models_list</code> del conector de Higgsfield y pidió los modelos de imagen.</p></div></li>
+            <li><span class="n">3</span><div><b>Higgsfield respondió</b>
+<pre>{"items":[
+ {"id":"gpt_image_2_6",
+  "name":"GPT Image 2.6",
+  "provider_name":"OpenAI", …},
+ {"id":"gpt_image_2_6_flare", …},
+ {"id":"nano_banana_2",
+  "name":"Nano Banana 2",
+  "provider_name":"Google", …},
+ … 17 más …],
+"has_more":true,
+"next_page_token":"20"}</pre></div></li>
+            <li><span class="n">4</span><div><b>Claude corrió este comando</b>
+<pre>higgsfield generate create gpt_image_2_6 --prompt "…" --aspect_ratio 3:2 --resolution 2k --quality high --wait</pre></div></li>
+            <li><span class="n">5</span><div><b>Lo que volvió</b><p>La dirección de la imagen: <code>https://…/hf_20261126_140838_….png</code>. Es la que ves aquí.</p></div></li>
+          </ol>
+        </div>
+        <p class="cap-nota">Registro real, recortado: los puntos suspensivos marcan lo que quité por largo o por privado.</p>
+      </div>
+      <div class="regalo prueba-pro">
+      <span class="l">El prompt que escribió Claude, en inglés, tal como salió</span>
+<pre>Minimal studio product photograph. A matte deep emerald green rounded-square hub block sits slightly left of center on a pale mint-gray seamless background. Five braided cables in the same deep emerald green run in from the edges of the frame toward the block. Four of them are already plugged into it. The fifth cable has a bright spring-green connector tip and hovers a few centimeters from the last open port, about to connect. Soft diffused daylight from the upper left, gentle contact shadows, shallow depth of field, calm and precise, generous empty space on the right side. No text, no logos, no people, no hands.</pre>
+      <p>Pidió cinco cables y la IA puso más. Por eso se revisa antes de publicar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="g3-caminos">
+  <div class="wrap">
+    <span class="etq">Cómo se conecta todo</span>
+    <h2>Dos caminos a la misma puerta</h2>
+    <p class="entrada">Claude llegó a Higgsfield dos veces, por dos caminos distintos. El conector que tengo consulta: modelos, créditos, historial. No genera. Para generar, Claude Code usó el programa de Higgsfield en la terminal.</p>
+    <div class="vias">
+      <div>
+        <p class="via-t">Por conector: así consultó los modelos</p>
+        <ol class="cadena">
+          <li><b>Tú</b><span>Pides lo que necesitas</span></li>
+          <li><b>Claude</b><span>Decide qué herramienta usar</span></li>
+          <li><b>El conector (MCP)</b><span>Le ofrece <code>models_list</code></span></li>
+          <li class="api"><b>La API</b><span>Recibe el pedido por internet</span></li>
+          <li><b>Higgsfield</b><span>Responde con sus modelos</span></li>
+        </ol>
+      </div>
+      <div>
+        <p class="via-t">Por comando: así generó la imagen</p>
+        <ol class="cadena">
+          <li><b>Tú</b><span>Pides la imagen</span></li>
+          <li><b>Claude Code</b><span>Escribe el prompt y el comando</span></li>
+          <li><b>La terminal</b><span>Corre <code>higgsfield generate create</code></span></li>
+          <li class="api"><b>La API</b><span>Recibe el pedido por internet</span></li>
+          <li><b>Higgsfield</b><span>Devuelve la imagen</span></li>
+        </ol>
+      </div>
+    </div>
+    <p style="margin-top:26px;max-width:62ch">Los dos caminos terminan en una API. Un conector y un comando son dos formas de llegar a ella. Por eso la guía va en este orden: primero conectas, después entiendes qué conectaste.</p>
+    <p style="max-width:62ch">Una regla antes de empezar. Conecta primero lo tuyo. Antes de conectar una cuenta de tu empresa, pregunta si puedes. Con datos de clientes, más todavía.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap autor">
+    <img src="fotos/santiago-retrato.webp" width="360" height="360" alt="Santiago Brochero">
+    <div>
+      <span class="etq">Quién soy</span>
+      <p class="lead">Trabajo en entornos de micromanagement constante.</p>
+      <p>Revisar cada paso, pedir el informe otra vez, aprobar lo mismo dos veces. No es un problema de jefes: es que todavía no sabemos ponerle la IA a trabajar.</p>
+      <p>Hay gente que le hace preguntas a la IA y gente que la pone a trabajar. Yo me dedico a lo segundo: construyo agentes para empresas que cuadran cuentas, escriben contenido y responden citando la ley, y ninguno hace nada sin que una persona apruebe.</p>
+      <p>Vivo en Montreal, donde termino mi tesis sobre cómo las empresas crean valor adoptando la IA. Así es como conecto a Claude con las herramientas con las que trabajo.</p>
+      <p>Esta es la guía 03 de una serie. Cada guía cubre una línea de trabajo con IA: la 01 es la de contenido, la 02 la de prompts y esta es la de conexiones.</p>
+      <p class="mas"><a href="#recorrido">Ver mi recorrido</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="paso-1">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Paso 1 · Cowork</span><h2>Tu primer agente, sin terminal</h2><p class="fase-intro">Dejé de ser el mensajero entre mis aplicaciones. Antes copiaba de un lado, pegaba en Claude, copiaba la respuesta y la pegaba en otro. Ahora Claude entra, lee y me deja el trabajo hecho.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Tu primer conector funcionando, con los permisos puestos.</p></div>
+    </div>
+    <div class="paso-g">
+      <div>
+        <h3>En una frase</h3>
+        <p>Cowork es Claude haciendo tareas de varios pasos por ti, desde la app. Anthropic lo describe así: la misma arquitectura de agente de Claude Code, sin terminal. Un conector es el permiso para que Claude entre a una herramienta tuya.</p>
+        <p>En las cuentas nuevas, Cowork y el chat ya son uno solo: pides la tarea y la hace. Si en tu app todavía ves «Chat» y «Cowork», escoge «Cowork».</p>
+        <p>Los conectores están en todos los planes, también en el gratis. Cowork es de los planes pagos.</p>
+      </div>
+      <div class="paso-cap">
+        <div class="regalo">
+          <span class="l">El pedido de prueba</span>
+<pre>¿Qué fue lo último que hice en [tu herramienta]? Dime la fecha y qué era, y no cambies nada.</pre>
+        </div>
+        <div class="cap">
+          <div class="cap-cab"><b>Lo que respondió mi conector de Higgsfield</b><span>26 de noviembre de 2026</span></div>
+<pre>{"items":[
+ {"id":"0dcf6ec7-…",
+  "job_set_type":"gpt_image_2_6",
+  "status":"completed",
+  "url":"https://…/hf_20261126_140838_….png",
+  "created_at":1795702118.849256},
+ … 23 más …],
+"next_cursor":1794503410.089544}</pre>
+        </div>
+        <p class="cap-nota">Respuesta real de la herramienta <code>show_generations</code>, recortada. Lo último que hice fue la imagen de esta guía: el conector la ve aunque no la generó él.</p>
+      </div>
+    </div>
+
+    <h3>Cómo se conecta, pantalla por pantalla</h3>
+    <p style="max-width:70ch">Las pantallas 1 a 5 están recreadas, porque son de «Personalizar» y ahí la extensión de Chrome no entra, por seguridad. Los nombres de los menús son los del centro de ayuda de Claude y lo gris es relleno. En mi cuenta esa sección aparece como «Plugins», en la barra de la izquierda. De la 6 en adelante son capturas reales.</p>
+    <ol class="pantallas">
+      <li class="pt">
+        <div class="pt-t"><span class="n">1</span><h4>Entra a «Personalizar» y abre «Conectores»</h4><p>También llegas directo con la dirección de arriba de la pantalla.</p></div>
+        <div class="ui" role="img" aria-label="Recreación de la sección Personalizar de Claude, con Conectores seleccionado. La dirección es claude.ai/customize/connectors.">
+          <div class="ui-top" aria-hidden="true"><i></i><i></i><i></i><span>claude.ai/customize/connectors</span><em>Recreación</em></div>
+          <div class="ui-cuerpo" aria-hidden="true">
+            <div class="ui-2">
+              <div class="ui-nav">
+                <div class="ui-h">Personalizar</div>
+                <span class="sk" style="width:70%"></span>
+                <div class="ui-it sel ui-foco">Conectores <b class="ui-m">1</b></div>
+                <span class="sk" style="width:55%"></span>
+              </div>
+              <div class="ui-caja"><span class="sk" style="width:40%"></span><span class="sk" style="width:88%"></span><span class="sk" style="width:76%"></span><span class="sk" style="width:82%"></span><span class="sk" style="width:64%"></span></div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="pt">
+        <div class="pt-t"><span class="n">2</span><h4>Toca el «+» junto a «Conectores»</h4><p>En esa misma página ves los servicios que ya tienes conectados.</p></div>
+        <div class="ui" role="img" aria-label="Recreación de la página Conectores: el título Conectores con un botón de más al lado, y debajo los servicios conectados Gmail, Google Drive y Notion.">
+          <div class="ui-top" aria-hidden="true"><i></i><i></i><i></i><span>Claude</span><em>Recreación</em></div>
+          <div class="ui-cuerpo" aria-hidden="true">
+            <div class="ui-fila"><div class="ui-h">Conectores</div><span class="ui-junto"><b class="ui-m">2</b><span class="ui-b mas ui-foco">+</span></span></div>
+            <div class="ui-caja">
+              <div class="ui-fila"><b>Gmail</b><span class="sk" style="width:22%"></span></div>
+              <div class="ui-fila"><b>Google Drive</b><span class="sk" style="width:22%"></span></div>
+              <div class="ui-fila"><b>Notion</b><span class="sk" style="width:22%"></span></div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="pt">
+        <div class="pt-t"><span class="n">3</span><h4>Busca tu herramienta y dale «Conectar»</h4><p>Se abre el Directorio de Conectores. En algunas herramientas el botón dice «Instalar».</p></div>
+        <div class="ui" role="img" aria-label="Recreación del Directorio de Conectores: una tarjeta de Higgsfield AI con el botón Conectar.">
+          <div class="ui-top" aria-hidden="true"><i></i><i></i><i></i><span>Claude</span><em>Recreación</em></div>
+          <div class="ui-cuerpo" aria-hidden="true">
+            <div class="ui-caja">
+              <div class="ui-h">Directorio de Conectores</div>
+              <span class="sk" style="width:100%;height:26px;border-radius:8px"></span>
+              <div class="ui-grid2">
+                <div class="ui-caja"><b>Higgsfield AI</b><span class="sk" style="width:84%"></span><span class="ui-junto"><span class="ui-b pri ui-foco">Conectar</span><b class="ui-m">3</b></span></div>
+                <div class="ui-caja"><span class="sk" style="width:60%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:70px;height:28px;border-radius:8px"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="pt">
+        <div class="pt-t"><span class="n">4</span><h4>Inicia sesión en la herramienta y acepta</h4><p>Esta pantalla es de la herramienta, no de Claude, y cambia con cada una.</p></div>
+        <div class="ui" role="img" aria-label="Recreación genérica de la página de una herramienta que pide permiso para conectarse con Claude, con un botón para aceptar.">
+          <div class="ui-top" aria-hidden="true"><i></i><i></i><i></i><span>La página de tu herramienta</span><em>Recreación</em></div>
+          <div class="ui-cuerpo ui-centro" aria-hidden="true">
+            <div class="ui-caja ui-angosta">
+              <div class="ui-h">Tu herramienta</div>
+              <span class="sk" style="width:86%"></span><span class="sk" style="width:70%"></span><span class="sk" style="width:78%"></span>
+              <span class="ui-junto"><span class="sk" style="width:70px;height:28px;border-radius:8px"></span><span class="ui-b pri ui-foco">Aceptar</span><b class="ui-m">4</b></span>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="pt">
+        <div class="pt-t"><span class="n">5</span><h4>Abre «Permisos» y decide qué hace solo</h4><p>Lo que envíe, publique o cambie algo, en «Preguntar siempre». En algunas cuentas dice «Siempre preguntar».</p></div>
+        <div class="ui" role="img" aria-label="Recreación de la pestaña Permisos del conector de Higgsfield AI: la sección Permisos de herramienta, con una fila por herramienta y las opciones Permitir siempre, Necesita aprobación, Preguntar siempre y Bloqueado.">
+          <div class="ui-top" aria-hidden="true"><i></i><i></i><i></i><span>Claude</span><em>Recreación</em></div>
+          <div class="ui-cuerpo" aria-hidden="true">
+            <div class="ui-h">Higgsfield AI</div>
+            <div class="ui-tabs"><span class="ui-tab sel">Permisos</span><span class="sk" style="width:56px"></span></div>
+            <div class="ui-caja">
+              <b>Permisos de herramienta</b>
+              <div class="ui-fila"><code>models_list</code><span class="ui-sel">Permitir siempre</span></div>
+              <div class="ui-fila"><code>show_generations</code><span class="ui-sel">Permitir siempre</span></div>
+              <div class="ui-fila"><code>workspace_select</code><span class="ui-junto"><b class="ui-m">5</b><span class="ui-sel ui-foco">Preguntar siempre</span></span></div>
+              <div class="ui-ops"><span>Permitir siempre</span><span>Necesita aprobación</span><span class="sel">Preguntar siempre</span><span>Bloqueado</span></div>
+            </div>
+          </div>
+        </div>
+      </li>
+      </ol>
+
+    <h3>En el chat: capturas reales</h3>
+    <p style="max-width:70ch">Estas sí son capturas de mi Claude, del 26 de noviembre de 2026. Las tomó Claude Code manejando mi Chrome con la extensión Claude in Chrome. Recorté lo privado: mis proyectos, mi límite de uso y el nombre del computador.</p>
+    <ol class="pantallas" start="6">
+      <li class="pt">
+        <div class="pt-t"><span class="n">6</span><h4>En el chat, toca «+» y abre «Plugins»</h4><p>En mi cuenta los conectores aparecen ahí, cada uno con su interruptor. Higgsfield AI ya estaba encendido. Abajo está «Administrar plugins».</p></div>
+        <figure class="real"><img src="fotos/g3-real-plugins.webp" width="650" height="458" loading="lazy" alt="Captura real: el menú + del chat de Claude abierto en Plugins, con la lista de conectores y sus interruptores: Cloudflare GraphQL, ElevenLabs, Envato, Gmail, Google Drive, Higgsfield AI, Meta Ads, Metricool y Notion, y abajo Administrar plugins."><span class="tag">Captura real</span></figure>
+      </li>
+      <li class="pt">
+        <div class="pt-t"><span class="n">7</span><h4>Pídele algo que solo sepa leyendo la herramienta</h4><p>El mismo pedido de prueba de arriba, en un chat nuevo.</p></div>
+        <figure class="real"><img src="fotos/g3-real-pedido.webp" width="672" height="206" loading="lazy" alt="Captura real: el cuadro de chat de Claude con el pedido escrito: ¿Qué fue lo último que hice en Higgsfield? Dime la fecha y qué era, y no cambies nada."><span class="tag">Captura real</span></figure>
+      </li>
+      <li class="pt">
+        <div class="pt-t"><span class="n">8</span><h4>Mira qué herramientas usó</h4><p>Toca la línea gris que dice qué usó y se abre el detalle. Aquí: «Show Generations» del conector de Higgsfield, que solo lee.</p></div>
+        <figure class="real"><img src="fotos/g3-real-herramientas.webp" width="754" height="460" loading="lazy" alt="Captura real: la respuesta de Claude con el detalle abierto: Se cargó Higgsfield AI, Elementos listados en Higgsfield AI, Se usó Higgsfield AI Show Generations, y los pasos siguientes."><span class="tag">Captura real</span></figure>
+      </li>
+      <li class="pt">
+        <div class="pt-t"><span class="n">9</span><h4>Lee la respuesta</h4><p>Fecha, qué era y con qué modelo, y la confirmación de que no cambió nada. Tardó unos dos minutos.</p></div>
+        <figure class="real"><img src="fotos/g3-real-respuesta.webp" width="686" height="332" loading="lazy" alt="Captura real: Claude responde que lo último fue una imagen del 26 de noviembre de 2026 a las 14:08 UTC, una foto de producto de un hub verde con cables, hecha con GPT Image, y que no cambió nada en Higgsfield."><span class="tag">Captura real</span></figure>
+      </li>
+      <li class="pt">
+        <div class="pt-t"><span class="n">10</span><h4>Decide cuándo te pregunta</h4><p>No me pidió permiso porque mi modo es «Automático» y la herramienta solo lee. En «Manual», Claude pregunta antes de usar una herramienta nueva. El selector está abajo a la derecha del chat.</p></div>
+        <figure class="real chico"><img src="fotos/g3-real-modo.webp" width="306" height="239" loading="lazy" alt="Captura real: el menú Modo de permisos con dos opciones. Manual: Claude pregunta antes de usar nuevas herramientas o abrir sitios nuevos. Automático, seleccionado: Claude funciona de forma autónoma y hace una pausa para preguntar si algo parece inseguro."><span class="tag">Captura real</span></figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="paso-2">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Paso 2 · MCP</span><h2>Lo que hay dentro de un conector</h2><p class="fase-intro">Un conector no es magia. Por dentro es una lista de herramientas, cada una con su nombre y su descripción. Claude lee la lista y decide cuál usar.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Sabes leer qué puede hacer un conector antes de darle permiso.</p></div>
+    </div>
+    <div class="paso-g">
+      <div>
+        <h3>En una frase</h3>
+        <p>MCP (Model Context Protocol) es un estándar abierto para conectar aplicaciones de IA con sistemas externos. Su documentación lo compara con un puerto USB-C: un solo tipo de enchufe para todo.</p>
+        <h3>Las tres piezas</h3>
+        <div class="filas">
+          <div class="fila"><b>El anfitrión (host)</b><span>La aplicación de IA. Aquí, Claude.</span></div>
+          <div class="fila"><b>El servidor</b><span>El programa que ofrece las herramientas. Aquí, el conector de Higgsfield.</span></div>
+          <div class="fila"><b>Las herramientas (tools)</b><span>Lo que el servidor sabe hacer. Claude las descubre con <code>tools/list</code> y las usa con <code>tools/call</code>.</span></div>
+        </div>
+        <h3>Cómo lo lees tú</h3>
+        <ol class="pasos">
+          <li>Entra a «Personalizar» y luego a «Conectores».</li>
+          <li>Abre el conector y entra a «Permisos».</li>
+          <li>En «Permisos de herramienta» está la lista completa. Léela antes de usarlo: ahí dice qué puede leer y qué puede hacer.</li>
+        </ol>
+        <h3>Si tu herramienta no está en la lista</h3>
+        <p>Si tiene servidor MCP, la agregas con su dirección. La de Notion, por ejemplo, es <code>https://mcp.notion.com/mcp</code>. Abajo está en dos pantallas.</p>
+        <p>Un conector personalizado no lo revisó Anthropic. Conecta solo servidores en los que confías. En el plan gratis puedes tener uno.</p>
+      </div>
+      <div class="paso-cap">
+        <div class="cap">
+          <div class="cap-cab"><b>Lo que Claude ve cuando conecto Higgsfield</b><span>7 herramientas</span></div>
+          <ul class="herr">
+            <li><code>list_workspaces</code><span class="e">Muestra mis espacios de trabajo.</span><span class="o">«List accessible Higgsfield workspaces and show which one is selected.»</span></li>
+            <li><code>workspace_select</code><span class="e">Escoge con cuál trabajar.</span><span class="o">«Select a workspace from list_workspaces for subsequent account and history reads. …»</span></li>
+            <li><code>balance</code><span class="e">Lee mis créditos y mi plan.</span><span class="o">«Read the selected workspace's available credits and subscription plan.»</span></li>
+            <li><code>models_list</code><span class="e">Lista los modelos. No genera.</span><span class="o">«List available image, video, audio and 3D models, 20 per page. … This only reads the catalog; it does not generate media.»</span></li>
+            <li><code>models_get</code><span class="e">Lee los detalles de un modelo.</span><span class="o">«Read one model's parameters, media inputs, aspect ratios and durations. … Does not generate media.»</span></li>
+            <li><code>show_generations</code><span class="e">Muestra lo que ya generé.</span><span class="o">«List existing completed generations and their result URLs, 24 per page. …»</span></li>
+            <li><code>import-claude-motion-from-url</code><span class="e">Trae a Higgsfield un video hecho en Claude.</span><span class="o">«Import an MP4 video into Higgsfield media from a Claude Motion URL. … Does not generate a video.»</span></li>
+          </ul>
+        </div>
+        <p class="cap-nota">Los nombres y las descripciones son los reales, en inglés, como los recibe Claude. Mira la cuarta: el conector mismo dice que no genera.</p>
+      </div>
+    </div>
+
+    <h3>Un conector personalizado, en dos pantallas</h3>
+    <p style="max-width:70ch">También son recreaciones, con los nombres del centro de ayuda de Claude.</p>
+    <ol class="pantallas">
+      <li class="pt">
+        <div class="pt-t"><span class="n">1</span><h4>En «Conectores», toca «Agregar»</h4><p>Escoge «Personalizado» y después «Web».</p></div>
+        <div class="ui" role="img" aria-label="Recreación de la página Conectores: el botón Agregar abre un menú con Personalizado, y dentro la opción Web.">
+          <div class="ui-top" aria-hidden="true"><i></i><i></i><i></i><span>claude.ai/customize/connectors</span><em>Recreación</em></div>
+          <div class="ui-cuerpo" aria-hidden="true">
+            <div class="ui-fila"><div class="ui-h">Conectores</div><span class="ui-junto"><b class="ui-m">1</b><span class="ui-b ui-foco">Agregar</span></span></div>
+            <div class="ui-ops"><span class="sk" style="width:62%;margin:7px 8px"></span><span class="sel">Personalizado</span><span class="ui-foco">Web</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="pt">
+        <div class="pt-t"><span class="n">2</span><h4>Ponle nombre y pega la dirección</h4><p>Dale «Continuar». Después escoges cómo iniciar sesión, casi siempre «Iniciar sesión ahora», y terminas con «Agregar».</p></div>
+        <div class="ui" role="img" aria-label="Recreación del formulario de un conector personalizado: el nombre Notion, la dirección https://mcp.notion.com/mcp y el botón Continuar.">
+          <div class="ui-top" aria-hidden="true"><i></i><i></i><i></i><span>Claude</span><em>Recreación</em></div>
+          <div class="ui-cuerpo" aria-hidden="true">
+            <div class="ui-caja">
+              <span class="sk" style="width:34%"></span>
+              <span class="ui-campo">Notion</span>
+              <span class="sk" style="width:52%"></span>
+              <span class="ui-campo"><code>https://mcp.notion.com/mcp</code></span>
+              <span class="ui-junto ui-fin"><b class="ui-m">2</b><span class="ui-b pri ui-foco">Continuar</span></span>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="paso-3">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Paso 3 · API</span><h2>La puerta que usa todo lo demás</h2><p class="fase-intro">Le pregunté el clima de Montreal a un programa, sin abrir ninguna página. Respondió con un dato: 4,5 grados bajo cero. Montreal en noviembre.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Tu primera llamada a una API, y sabes leer lo que responde.</p></div>
+    </div>
+    <div class="paso-g">
+      <div>
+        <h3>En una frase</h3>
+        <p>Una API es la puerta por la que un programa le pide algo a otro. Tú usas una aplicación con botones. Un programa la usa con una dirección.</p>
+        <h3>Las partes de una llamada</h3>
+        <div class="filas">
+          <div class="fila"><b>La dirección (URL)</b><span>A quién le pides.</span></div>
+          <div class="fila"><b>Los parámetros</b><span>Qué le pides. Aquí: la latitud, la longitud y la temperatura de ahora.</span></div>
+          <div class="fila"><b>La respuesta</b><span>Llega en JSON: texto ordenado en pares de nombre y valor.</span></div>
+          <div class="fila"><b>La API key</b><span>La llave de las API privadas. Dice quién pide y a quién se le cobra. Esta API es pública y no pide llave.</span></div>
+        </div>
+        <h3>Hazlo así</h3>
+        <ol class="pasos">
+          <li>Copia la dirección de abajo.</li>
+          <li>Pégala en tu navegador. No necesitas la terminal: el navegador también hace llamadas.</li>
+          <li>Busca <code>temperature_2m</code> en la respuesta. Esa es la temperatura.</li>
+          <li>Cambia la latitud y la longitud por las de tu ciudad y vuelve a pedir.</li>
+        </ol>
+        <p style="margin-top:14px">Un conector hace llamadas como esta por ti. El asistente que tengo en producción hace lo mismo: cada mensaje que recibe se lo manda a la API de Claude y devuelve la respuesta.</p>
+        <p>Una API key se cuida como la clave del banco. No se pega en un chat ni se sube a un repositorio público.</p>
+      </div>
+      <div class="paso-cap">
+        <div class="regalo">
+          <span class="l">La dirección</span>
+<pre>https://api.open-meteo.com/v1/forecast?latitude=45.5&amp;longitude=-73.57&amp;current=temperature_2m&amp;timezone=America/Toronto</pre>
+        </div>
+        <div class="cap cap-term">
+          <div class="cap-cab"><b>Terminal · la misma llamada, con curl</b><span>26 de noviembre de 2026, 9:00 a. m. en Montreal</span></div>
+<pre><span class="c"><span class="p">$</span> curl "https://api.open-meteo.com/v1/forecast?latitude=45.5&amp;longitude=-73.57&amp;current=temperature_2m&amp;timezone=America/Toronto"</span>
+{
+  "latitude": 45.49215,
+  "longitude": -73.56103,
+  "generationtime_ms": 0.024318695068359375,
+  "utc_offset_seconds": -18000,
+  "timezone": "America/Toronto",
+  "timezone_abbreviation": "GMT-5",
+  "elevation": 83.0,
+  "current_units": {
+    "time": "iso8601",
+    "interval": "seconds",
+    "temperature_2m": "°C"
+  },
+  "current": {
+    "time": "2026-11-26T09:00",
+    "interval": 900,
+    "temperature_2m": -4.5
+  }
+}</pre>
+        </div>
+        <p class="cap-nota">Respuesta real y completa de Open-Meteo. Solo la ordené en renglones para que se lea.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="paso-4">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Paso 4 · La terminal</span><h2>Escribirle al computador</h2><p class="fase-intro">La terminal asusta por cómo se ve. Por dentro es lo más simple que tiene tu computador: escribes una orden, la cumple y te responde.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Seis comandos para moverte, crear una carpeta y leer un archivo.</p></div>
+    </div>
+    <div class="paso-g">
+      <div>
+        <h3>En una frase</h3>
+        <p>La terminal es hablarle al computador por escrito. Cada orden es un comando.</p>
+        <h3>Cómo se abre</h3>
+        <p>En Mac, abre Spotlight y escribe «Terminal». En Windows, busca «PowerShell». En Windows las respuestas se ven distinto, pero estos comandos hacen lo mismo.</p>
+        <h3>Los seis comandos</h3>
+        <div class="filas">
+          <div class="fila"><b><code>pwd</code></b><span>¿Dónde estoy?</span></div>
+          <div class="fila"><b><code>ls</code></b><span>¿Qué hay aquí?</span></div>
+          <div class="fila"><b><code>mkdir mi-negocio</code></b><span>Crea una carpeta con ese nombre.</span></div>
+          <div class="fila"><b><code>cd mi-negocio</code></b><span>Entra a esa carpeta. Con <code>cd ..</code> subes un nivel.</span></div>
+          <div class="fila"><b><code>echo "texto" &gt; ideas.txt</code></b><span>Escribe ese texto en un archivo.</span></div>
+          <div class="fila"><b><code>cat ideas.txt</code></b><span>Muéstrame lo que dice el archivo.</span></div>
+        </div>
+        <p style="margin-top:16px">La flecha hacia arriba repite el último comando. La tecla Tab completa los nombres. Control + C cancela lo que esté corriendo.</p>
+        <p>Al único comando que sí hay que tenerle respeto es <code>rm</code>: borra sin pasar por la papelera.</p>
+      </div>
+      <div class="paso-cap">
+        <div class="cap cap-term">
+          <div class="cap-cab"><b>Terminal · los seis, en orden</b><span>26 de noviembre de 2026</span></div>
+<pre><span class="c"><span class="p">$</span> pwd</span>
+/Users/admin/Desktop
+<span class="c"><span class="p">$</span> mkdir mi-negocio</span>
+<span class="c"><span class="p">$</span> cd mi-negocio</span>
+<span class="c"><span class="p">$</span> pwd</span>
+/Users/admin/Desktop/mi-negocio
+<span class="c"><span class="p">$</span> echo "Ideas para el post del lunes" &gt; ideas.txt</span>
+<span class="c"><span class="p">$</span> ls</span>
+ideas.txt
+<span class="c"><span class="p">$</span> cat ideas.txt</span>
+Ideas para el post del lunes</pre>
+        </div>
+        <p class="cap-nota">Sesión real, completa. Lo que empieza con <code>$</code> es lo que se escribe; lo demás es lo que responde el computador. Cuando un comando sale bien, muchas veces no responde nada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="paso-5">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Paso 5 · Claude Code</span><h2>El agente que trabaja en tus archivos</h2><p class="fase-intro">Este blog lo armó Claude Code en mi computador. Leyó mis guías, escribió las páginas, hizo la imagen de arriba y lo subió a internet. Yo decidí qué iba y aprobé.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Claude Code instalado, en tu carpeta y con tus conectores.</p></div>
+    </div>
+    <div class="paso-g">
+      <div>
+        <h3>En una frase</h3>
+        <p>Claude Code es Claude trabajando dentro de una carpeta de tu computador: lee tus archivos, escribe otros y corre comandos por ti. Es el mismo agente de Cowork, con la terminal a la mano.</p>
+        <h3>Cómo se instala</h3>
+        <div class="regalo">
+          <span class="l">En Mac o Linux, en la terminal</span>
+<pre>curl -fsSL https://claude.ai/install.sh | bash</pre>
+          <span class="l">En Windows, en PowerShell</span>
+<pre>irm https://claude.ai/install.ps1 | iex</pre>
+        </div>
+        <p style="margin-top:14px">Necesitas un plan pago de Claude: el gratis no lo incluye. Si no quieres instalar nada, la app de Claude para computador ya lo trae.</p>
+        <h3>Cómo se usa</h3>
+        <ol class="pasos">
+          <li>Entra a tu carpeta: <code>cd mi-negocio</code>.</li>
+          <li>Escribe <code>claude</code>. La primera vez te pide iniciar sesión en el navegador.</li>
+          <li>Dile qué quieres, en español, como en el chat.</li>
+          <li><code>Esc</code> lo interrumpe. <code>/help</code> muestra los comandos. <code>/clear</code> empieza una conversación nueva.</li>
+        </ol>
+        <h3>Tus conectores ya están ahí</h3>
+        <p>Los conectores que agregaste en la app aparecen solos en Claude Code, con «claude.ai» delante. Para agregar otro desde la terminal, es un comando. Después escribes <code>/mcp</code> dentro de Claude Code para iniciar sesión.</p>
+        <div class="regalo">
+          <span class="l">Agregar el conector de Notion</span>
+<pre>claude mcp add --transport http notion https://mcp.notion.com/mcp</pre>
+        </div>
+        <h3>Las skills</h3>
+        <p>Una skill es un archivo de instrucciones que Claude carga cuando la tarea lo pide. La imagen de esta guía salió así: una skill le explica a Claude Code cómo usar el programa de Higgsfield, y él corre el comando.</p>
+        <h3>Quién lo frena</h3>
+        <p>Claude Code arranca en modo auto: hace lo rutinario sin preguntarte y un revisor automático frena lo riesgoso. Con <code>Shift + Tab</code> cambias de modo.</p>
+        <p>Mientras armaba esta guía, ese revisor le bloqueó un comando. Claude quería arrancar un servidor MCP a mano para mostrártelo por dentro. Se quedó sin permiso. Así debe ser.</p>
+        <p>Lo que no puede fallar nunca no va en el prompt: va en una regla. Está en el <a href="#tip-8">tip 8 de la Guía 02</a>.</p>
+      </div>
+      <div class="paso-cap">
+        <div class="cap cap-term">
+          <div class="cap-cab"><b>Terminal · ¿quedó instalado?</b><span>26 de noviembre de 2026</span></div>
+<pre><span class="c"><span class="p">$</span> claude --version</span>
+2.1.332 (Claude Code)</pre>
+        </div>
+        <div class="cap cap-term">
+          <div class="cap-cab"><b>Terminal · mis conectores, vistos desde Claude Code</b><span>recortada</span></div>
+<pre><span class="c"><span class="p">$</span> claude mcp list</span>
+Checking MCP server health…
+
+claude.ai Higgsfield AI: https://claude-mcp.higgsfield.ai/mcp - ✔ Connected
+claude.ai Notion: https://mcp.notion.com/mcp - ✔ Connected
+claude.ai Gamma: https://mcp.gamma.app/mcp - ! Needs authentication
+claude.ai Google Drive: https://drivemcp.googleapis.com/mcp/v1 - ✔ Connected
+claude.ai Gmail: https://gmailmcp.googleapis.com/mcp/v1 - ✔ Connected</pre>
+        </div>
+        <div class="cap cap-term">
+          <div class="cap-cab"><b>El bloqueo, tal como salió</b><span>26 de noviembre de 2026</span></div>
+<pre>Permission for this action was denied by the Claude Code auto mode classifier.</pre>
+        </div>
+        <p class="cap-nota">Capturas reales. De la lista de conectores dejé cinco: «Connected» es que está listo y «Needs authentication» es que falta iniciar sesión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="g3-palabras">
+  <div class="wrap">
+    <span class="etq">Las palabras</span>
+    <h2>Cada término, en una línea</h2>
+    <dl class="glosario">
+      <div><dt>Agente</dt><dd>Una IA que hace una tarea de varios pasos y usa herramientas para lograrla.</dd></div>
+      <div><dt>API</dt><dd>La puerta por la que un programa le pide algo a otro.</dd></div>
+      <div><dt>API key</dt><dd>La llave de una API privada. Dice quién pide.</dd></div>
+      <div><dt>CLI</dt><dd>Un programa que se usa escribiendo comandos. Claude Code y el de Higgsfield son dos.</dd></div>
+      <div><dt>Claude Code</dt><dd>Claude trabajando en una carpeta de tu computador.</dd></div>
+      <div><dt>Comando</dt><dd>Una orden escrita en la terminal.</dd></div>
+      <div><dt>Conector</dt><dd>Un servidor MCP listo para agregar a Claude con clics.</dd></div>
+      <div><dt>Cowork</dt><dd>Claude haciendo tareas por ti desde la app, sin terminal.</dd></div>
+      <div><dt>JSON</dt><dd>Texto ordenado en pares de nombre y valor. Así responden las API.</dd></div>
+      <div><dt>MCP</dt><dd>El estándar abierto que conecta una aplicación de IA con sistemas externos.</dd></div>
+      <div><dt>Servidor MCP</dt><dd>El programa que le ofrece herramientas a la IA.</dd></div>
+      <div><dt>Skill</dt><dd>Un archivo de instrucciones que Claude carga cuando la tarea lo pide.</dd></div>
+      <div><dt>Terminal</dt><dd>La ventana donde le escribes órdenes al computador.</dd></div>
+      <div><dt>URL</dt><dd>Una dirección en internet.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band alt" id="g3-hoy">
+  <div class="wrap hoy-g">
+    <div>
+      <span class="etq">Qué haces hoy</span>
+      <h2>Haz hoy el paso 1</h2>
+      <p class="entrada">Conecta una sola herramienta: la que más copias y pegas. Después pídele a Claude algo que solo pueda responder leyéndola. Es gratis y lo terminas hoy mismo.</p>
+      <p>Las próximas guías salen en este blog. Para enterarte cuando salgan, sígueme en LinkedIn.</p>
+      <div class="botones" style="margin-top:20px"><a class="btn btn-marca" href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">Sígueme en LinkedIn</a><a class="btn btn-linea" href="#guia-02">Leer la Guía 02</a></div>
+    </div>
+    <div class="cierre-card">
+      <p class="cierre">Guárdala. Ahora te toca a ti.</p>
+      <div class="banda">
+        <svg class="ruta" width="40" height="25" viewBox="0 0 160 100" aria-hidden="true"><rect class="a" x="0" y="76" width="24" height="24" rx="5"/><rect class="a" x="34" y="57" width="24" height="24" rx="5"/><rect class="a" x="68" y="38" width="24" height="24" rx="5"/><rect class="b" x="102" y="19" width="24" height="24" rx="5"/><rect class="c" x="136" y="0" width="24" height="24" rx="5"/></svg>
+        <div><div class="n">Soy Santiago.</div><span class="l">Ayudo a equipos a trabajar con IA sin enredarse.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="g3-fuentes">
+  <div class="wrap">
+    <span class="etq">Fuentes</span>
+    <p class="fuentes-nota">Leídas el 26 de noviembre de 2026. Las capturas son de mi computador, de ese mismo día.</p>
+    <ul class="fuentes">
+      <li>Model Context Protocol: <a href="https://modelcontextprotocol.io/docs/getting-started/intro" rel="noopener">qué es MCP</a> y <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="noopener">su arquitectura</a>.</li>
+      <li>Centro de ayuda de Claude: <a href="https://support.claude.com/es/articles/13345190-get-started-with-claude-cowork" rel="noopener">cómo empezar con Cowork</a>, <a href="https://support.claude.com/es/articles/16761823-claude-cowork-and-chat-are-one-claude" rel="noopener">Cowork y el chat son un único Claude</a>, <a href="https://support.claude.com/es/articles/11176164-use-connectors-to-extend-claude-s-capabilities" rel="noopener">los conectores</a> y <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" rel="noopener">los conectores personalizados</a>.</li>
+      <li>Documentación de Claude Code: <a href="https://code.claude.com/docs/en/setup" rel="noopener">instalación</a>, <a href="https://code.claude.com/docs/en/quickstart" rel="noopener">primeros pasos</a>, <a href="https://code.claude.com/docs/en/mcp" rel="noopener">MCP</a>, <a href="https://code.claude.com/docs/en/skills" rel="noopener">skills</a> y <a href="https://code.claude.com/docs/en/permission-modes" rel="noopener">modos de permisos</a>.</li>
+      <li><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>: la API pública del clima que usé en el paso 3.</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="band sigue-b" aria-label="Sigue leyendo">
+  <div class="wrap sigue">
+    <a href="#guia-02"><span class="k">Ya conectaste. Ahora, cómo pedirle</span><span class="t">Guía 02: los prompts para poner a Claude a trabajar</span></a>
     <a href="#recorrido"><span class="k">Quién escribe</span><span class="t">Mi recorrido, de Cartago a Montreal</span></a>
   </div>
 </nav>
@@ -1309,6 +2062,7 @@ Mi pregunta: [la pregunta]</pre>
     <nav class="pie-nav" aria-label="Enlaces">
       <a href="#guia-01">Guía 01</a>
       <a href="#guia-02">Guía 02</a>
+      <a href="#guia-03">Guía 03</a>
       <a href="#recorrido">Recorrido</a>
       <a href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">LinkedIn</a>
       <a href="https://github.com/santiagobrocheroa-del" rel="noopener">GitHub</a>
