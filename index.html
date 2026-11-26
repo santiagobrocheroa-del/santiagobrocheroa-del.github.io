@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Santiago Brochero · IA sin enredos</title>
+<meta name="description" content="Guías gratis para poner la IA a trabajar, paso a paso y con los prompts que uso. Y mi recorrido, de Cartago a Montreal.">
+<link rel="canonical" href="https://santiagobrocheroa-del.github.io/">
+<meta name="theme-color" content="#0B6B4D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Santiago Brochero">
+<meta property="og:title" content="Deja de hacerle preguntas a la IA. Ponla a trabajar.">
+<meta property="og:description" content="Guías gratis para poner la IA a trabajar, paso a paso y con los prompts que uso. Y mi recorrido, de Cartago a Montreal.">
+<meta property="og:url" content="https://santiagobrocheroa-del.github.io/">
+<meta property="og:image" content="https://santiagobrocheroa-del.github.io/fotos/santiago-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Santiago Brochero, de brazos cruzados, junto a la frase «Deja de hacerle preguntas a la IA. Ponla a trabajar.»">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Santiago Brochero", "url": "https://santiagobrocheroa-del.github.io/", "image": "https://santiagobrocheroa-del.github.io/fotos/santiago-social.jpg", "jobTitle": "Consultor estratégico en IA", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}, "knowsLanguage": ["es", "en", "fr"], "sameAs": ["https://www.linkedin.com/in/santiago-brochero-alzate/", "https://github.com/santiagobrocheroa-del"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600;700&display=swap">
+<style>
+:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Blog de Santiago Brochero. Sigue su manual de marca: paleta D · Esmeralda, Red Hat Display 800 y Red Hat Text.
+   IDEA la ruta: el logo de escalones se vuelve el mapa de cada guía y la escalera de su recorrido.
+   COMPOSICIÓN portada esmeralda a dos columnas (el gancho y su retrato recortado) con una fila de datos al pie;
+   las guías como portadas; el recorrido con un panel fijo y la línea de tiempo al lado. En el celular, una columna. */
+:root{
+  --bruma:#EEF3EF;--tinta:#06140F;--menta:#CDEFD9;
+  --marca:#0B6B4D;--marca-fuerte:#095A41;--sobre-marca:#EEF3EF;--acento:#3CF07E;--sobre-acento:#06140F;--detalle:#B38B57;
+  --fondo:#EEF3EF;--elevado:#FFFFFF;--texto:#06140F;--suave:#4A6A5B;--titulo:#0B6B4D;
+  --resaltado:#CDEFD9;--sobre-resaltado:#06140F;--linea:#CDEFD9;--eje:#A9CDB9;--foco:#0B6B4D;--rt-a:#0B6B4D;--rt-c:#06140F;
+  --display:"Red Hat Display",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --textf:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--fondo:#06140F;--elevado:#0D2B20;--texto:#EEF3EF;--suave:#8EA99B;--titulo:#3CF07E;--resaltado:#0B6B4D;--sobre-resaltado:#EEF3EF;--linea:#8EA99B55;--eje:#8EA99B77;--foco:#3CF07E;--rt-a:#EEF3EF;--rt-c:#CDEFD9;color-scheme:dark}
+}
+:root[data-theme="dark"]{--fondo:#06140F;--elevado:#0D2B20;--texto:#EEF3EF;--suave:#8EA99B;--titulo:#3CF07E;--resaltado:#0B6B4D;--sobre-resaltado:#EEF3EF;--linea:#8EA99B55;--eje:#8EA99B77;--foco:#3CF07E;--rt-a:#EEF3EF;--rt-c:#CDEFD9;color-scheme:dark}
+
+/* base */
+*{box-sizing:border-box;min-width:0}
+body{background:var(--fondo);color:var(--texto);font:17px/1.55 var(--textf);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--marca);z-index:30}
+a{color:var(--titulo);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--foco);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.04;margin:12px 0 18px}
+h3{font-size:22px;line-height:1.15;color:var(--titulo);margin:32px 0 14px}
+p{margin:0 0 14px}
+[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 84px)}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--elevado)}
+.wrap{max-width:1200px;margin:0 auto}
+.entrada{font-size:clamp(17px,1.5vw,19px);max-width:60ch}
+.etq{display:inline-flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.3;font-weight:600;color:var(--titulo)}
+.etq::before{content:"";display:block;width:34px;height:4px;background:var(--detalle)}
+.sobre-marca{background:var(--marca);color:var(--sobre-marca);--rt-a:#EEF3EF;--rt-c:#CDEFD9}
+.sobre-marca a{color:inherit}
+.sobre-marca a:focus-visible{outline-color:var(--bruma)}
+.sobre-marca .etq{color:var(--menta)}
+.ruta{flex-shrink:0;display:block}
+.ruta .a{fill:var(--rt-a)}
+.ruta .b{fill:var(--acento)}
+.ruta .c{fill:var(--rt-c)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lista li{padding-left:1.7em;text-indent:-1.7em}
+.lista li::before{content:"✅";margin-right:.5em}
+
+/* botones */
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;font:600 16px/1 var(--textf);text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn-marca{background:var(--marca);color:var(--sobre-marca)}
+.btn-marca:hover{background:var(--marca-fuerte)}
+.btn-linea{border-color:var(--titulo);color:var(--titulo)}
+.btn-linea:hover{background:var(--resaltado);color:var(--sobre-resaltado)}
+.btn-claro{background:var(--bruma);color:var(--marca)}
+.sobre-marca .btn-claro{color:var(--marca)}
+.btn-claro:hover{background:#FFFFFF}
+.btn-borde{border-color:var(--menta);color:var(--bruma)}
+.btn-borde:hover{background:var(--marca-fuerte)}
+
+/* cabecera fija */
+.cab{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--marca-fuerte)}
+.cab-in{max-width:1200px;margin:0 auto;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.marca{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+.marca .n{display:block;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.marca .l{display:block;font-size:13px;font-weight:600;line-height:1.2;color:var(--menta);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.nav a:hover{background:var(--marca-fuerte)}
+.nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:var(--menta)}
+
+/* inicio: portada */
+.portada{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));overflow:hidden}
+.portada-in{max-width:1200px;margin:0 auto;display:grid;gap:8px 48px;align-items:end;padding-top:clamp(32px,5vw,68px)}
+.portada-txt{align-self:center;padding-bottom:clamp(32px,5vw,68px)}
+.gancho{font-size:clamp(36px,5vw,62px);line-height:1.03;letter-spacing:-.03em;margin:0 0 22px;text-wrap:initial}
+.gancho>span{display:block}
+.palabra{display:inline;background:var(--acento);color:var(--sobre-acento);padding:0 .14em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.portada .lead{font-size:clamp(17px,1.55vw,20px);line-height:1.5;max-width:44ch;margin:0 0 26px}
+.retrato{align-self:end;justify-self:center;width:100%;max-width:470px}
+.retrato img{display:block;width:100%;height:auto}
+
+/* inicio: ficha */
+.ficha-b{padding-block:0}
+.ficha{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-bottom:1px solid var(--eje)}
+.ficha div{padding:18px 0;display:grid;gap:2px;align-content:start}
+.ficha dt{font-size:13px;font-weight:600;color:var(--titulo)}
+.ficha dd{margin:0;font-size:16px;font-weight:600;line-height:1.35}
+
+/* inicio: guías */
+.posts{display:grid;gap:20px;margin-top:28px}
+.post{background:var(--elevado);border:1px solid var(--linea);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.post:hover{border-color:var(--titulo)}
+.post-tapa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;min-height:148px;padding:22px 24px;text-decoration:none}
+.post-tapa .etq{align-self:start}
+.post-cuerpo{flex:1;display:flex;flex-direction:column;gap:12px;padding:22px 24px 24px}
+.post h3{margin:0;font-size:clamp(22px,2.3vw,28px);line-height:1.1;color:var(--texto)}
+.post h3 a{color:inherit;text-decoration:none}
+.post h3 a:hover{text-decoration:underline}
+.post p{margin:0;font-size:16px;line-height:1.5}
+.post .llevas{font-size:15px;color:var(--suave)}
+.post .llevas b{color:var(--texto)}
+.post .fecha{font-size:13px;color:var(--suave)}
+.post .btn{align-self:flex-start;margin-top:auto}
+.serie{margin:26px 0 0;font-size:16px;color:var(--suave);max-width:62ch}
+
+/* la escalera: el logo, con tantos escalones como haga falta */
+.esc{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--g,5px);align-items:end}
+.esc i{display:block;aspect-ratio:1;border-radius:22%;background:var(--rt-a);margin-bottom:calc(var(--i)*var(--sube,8px))}
+.esc i.fin{background:var(--rt-c)}
+.esc i.on{background:var(--acento)}
+.esc i.pend{background:transparent;box-shadow:none;border:2px solid var(--eje)}
+.post-tapa .esc{width:150px}
+.post-tapa .esc.n12{width:204px;--sube:5px;--g:4px}
+
+/* inicio: recorrido */
+.reco{display:grid;gap:36px;align-items:start}
+.reco-panel h2{margin-bottom:14px}
+.reco-panel .esc{--sube:12px;--g:6px;max-width:420px;margin-top:26px}
+.esc-cap{margin:14px 0 0;font-size:15px;line-height:1.35;min-height:2.7em;max-width:420px}
+.esc-cap b{font-family:var(--display);font-weight:800;font-size:19px;color:var(--titulo);margin-right:6px}
+.tl{list-style:none;margin:0;padding:0}
+.hito{display:grid;grid-template-columns:88px 18px minmax(0,1fr);gap:0 18px;padding-bottom:30px}
+.hito:last-child{padding-bottom:0}
+.hito .anio{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.02em;color:var(--titulo);text-align:right;white-space:nowrap}
+.hito .eje{position:relative}
+.hito .eje::before{content:"";position:absolute;left:8px;top:8px;bottom:-34px;width:2px;background:var(--eje)}
+.hito:last-child .eje::before{display:none}
+.hito .eje::after{content:"";position:absolute;left:1px;top:6px;width:16px;height:16px;border-radius:4px;background:var(--rt-a)}
+.hito.hoy .eje::after{background:var(--acento)}
+.hito h3{margin:0 0 2px;font-size:21px;color:var(--texto)}
+.hito .rol{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--titulo)}
+.hito p{margin:0 0 8px;font-size:16px;line-height:1.5;max-width:56ch}
+.hito .lista{font-size:16px;margin:2px 0 10px;max-width:56ch}
+.tipo{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:999px;background:var(--resaltado);color:var(--sobre-resaltado);font-size:13px;font-weight:600;line-height:1.5}
+.reco-nota{margin:28px 0 0;font-size:15px;color:var(--suave)}
+
+/* cierre y pie */
+.cierre{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+.cierre-g{display:grid;gap:28px;align-items:center}
+.banda{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:var(--marca);border-left:4px solid var(--acento);padding:14px 18px;border-radius:0 8px 8px 0;--rt-a:#EEF3EF;--rt-c:#CDEFD9}
+.banda .n{font-size:15px;font-weight:700;color:var(--sobre-marca);line-height:1.2}
+.banda .l{display:block;font-size:13px;color:var(--menta)}
+.pie{padding-block:36px}
+.pie-in{display:grid;gap:20px 40px;align-items:center}
+.pie-firma{margin:0;font-size:15px;color:var(--menta)}
+.pie-nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:-12px}
+.pie-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none}
+.pie-nav a:hover{background:var(--marca-fuerte)}
+
+/* guías: portada */
+.g-portada{padding-block:clamp(28px,4vw,56px) clamp(36px,5vw,72px)}
+.g-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;margin-bottom:28px;font-size:14px;font-weight:600;color:var(--menta)}
+.g-top a{display:inline-flex;align-items:center;min-height:44px;color:var(--menta)}
+.g-grid{display:grid;gap:40px;align-items:center}
+.g-portada h1{font-size:clamp(32px,4.4vw,56px);line-height:1.03;letter-spacing:-.025em;margin:16px 0 20px;max-width:17ch}
+.promesa{font-size:clamp(17px,1.5vw,19px);line-height:1.5;max-width:52ch}
+.promesa.q{color:var(--menta)}
+.mapa-t{font-size:14px;font-weight:600;color:var(--menta);margin:0 0 12px}
+.mapa{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.paso{margin-left:calc(var(--i)*var(--corre,4.5%));background:var(--bruma);color:var(--tinta);border-radius:8px}
+.paso a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:baseline;padding:9px 16px;border-radius:8px;color:var(--tinta);text-decoration:none}
+.paso a:hover{background:#FFFFFF}
+.paso .sem{font-size:13px;font-weight:700;color:var(--marca);white-space:nowrap;font-variant-numeric:tabular-nums}
+.paso .nom{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1.2}
+.paso .hoy{font-family:var(--textf);font-weight:600;font-size:13px;letter-spacing:0}
+.paso .ent{grid-column:2;font-size:13px;line-height:1.35;color:#4A6A5B}
+.paso.activa,.paso.activa a:hover{background:var(--acento)}
+.paso.activa .sem,.paso.activa .ent{color:var(--tinta)}
+.mapa.n12{gap:6px;--corre:2.2%}
+.mapa.n12 .paso a{padding:7px 14px}
+.mapa.n12 .nom{font-size:16px}
+
+/* guías: quién soy */
+.autor{display:grid;gap:22px 32px;align-items:start}
+.autor img{display:block;width:132px;height:132px;border-radius:12px;background:var(--resaltado);object-fit:cover;object-position:center top}
+.autor .lead{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.015em;margin:12px 0 16px}
+.autor p{max-width:64ch}
+.autor .mas{font-size:15px;font-weight:600}
+
+/* guías: bloques */
+.tarjetas{display:grid;gap:16px}
+.tarjeta{background:var(--elevado);border:1px solid var(--linea);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.alt .tarjeta,.alt .dia{background:var(--fondo)}
+.tarjeta h4{font-size:20px;line-height:1.15}
+.tarjeta .meta{font-size:14px;font-weight:600;color:var(--titulo)}
+.tarjeta p{margin:0;font-size:15px;line-height:1.45}
+.dos{display:grid;gap:32px}
+.filas{display:grid;gap:0;border-top:1px solid var(--eje)}
+.fila{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.6fr);gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--eje);font-size:15px;line-height:1.45}
+.fila b{font-weight:700}
+ol.reglas{margin:0;padding-left:1.3em;display:grid;gap:10px;font-size:15px;line-height:1.45}
+.destacado{background:var(--resaltado);color:var(--sobre-resaltado);border-radius:12px;padding:24px 26px}
+.destacado h3{color:inherit;margin:0 0 10px}
+.destacado p{margin:0;font-size:16px;line-height:1.5}
+.fase-cab{display:grid;gap:28px;align-items:start}
+.fase-intro{font-size:19px;line-height:1.5;max-width:56ch}
+.fase-cab p{max-width:60ch}
+.dias{display:grid;gap:14px}
+.dia{background:var(--elevado);border:1px solid var(--linea);border-radius:12px;padding:20px 22px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 18px;align-items:start}
+.dia .num{font-family:var(--display);font-weight:800;font-size:44px;line-height:.9;color:var(--titulo);letter-spacing:-.03em}
+.dia h4{font-size:20px;line-height:1.15;align-self:center}
+.partes{grid-column:2;display:grid;gap:16px}
+.parte b{display:block;font-size:13px;font-weight:700;color:var(--titulo);margin-bottom:4px}
+.parte p{margin:0;font-size:15px;line-height:1.45}
+
+/* guía 02: tips */
+pre{margin:0;background:var(--fondo);border:1px solid var(--linea);border-radius:8px;padding:14px 16px;font:14px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--texto)}
+code{font:.92em var(--mono);background:var(--resaltado);color:var(--sobre-resaltado);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;color:inherit;font:inherit}
+.tips{display:grid;gap:18px}
+.tip{background:var(--elevado);border:1px solid var(--linea);border-radius:12px;padding:24px 26px;display:grid;gap:16px}
+.tip-cab{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}
+.tip .num{font-family:var(--display);font-weight:800;font-size:44px;line-height:.9;color:var(--titulo);letter-spacing:-.03em}
+.tip h3{margin:0;font-size:24px;color:var(--texto);line-height:1.12}
+.tip-body{display:grid;gap:20px;align-items:start}
+.tip-body p{margin:0 0 12px;font-size:16px;line-height:1.5}
+.tip-body p.res{font-weight:600}
+.tip-body ol{margin:0;padding-left:1.25em;display:grid;gap:8px;font-size:15px;line-height:1.45}
+.l{display:block;font-size:13px;font-weight:700;color:var(--titulo);margin:4px 0 8px}
+.regalo{display:grid;gap:12px;align-content:start}
+.regalo .l{margin:4px 0 -4px}
+.regalo p{margin:0;font-size:15px}
+.copiar{justify-self:start;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--titulo);background:transparent;color:var(--titulo);font:600 15px/1 var(--textf);cursor:pointer}
+.copiar:hover{background:var(--resaltado);color:var(--sobre-resaltado)}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--titulo)}
+.scroll{overflow-x:auto}
+
+/* guías: qué haces hoy, fuentes, siguiente */
+.hoy-g{display:grid;gap:32px;align-items:stretch}
+.cierre-card{background:var(--fondo);border:1px solid var(--linea);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.cierre-card .cierre{font-size:clamp(26px,2.8vw,34px);margin:0}
+.fuentes{font-size:14px;line-height:1.5;color:var(--suave);margin:14px 0 0;padding-left:1.2em;display:grid;gap:6px}
+.fuentes-nota{margin:14px 0 0;font-size:14px;color:var(--suave)}
+.sigue-b{padding-block:0 clamp(44px,6vw,88px)}
+.sigue{display:grid;gap:16px}
+.sigue a{display:grid;gap:4px;padding:20px 24px;border:1px solid var(--linea);border-radius:12px;background:var(--elevado);text-decoration:none;color:var(--texto)}
+.sigue a:hover{border-color:var(--titulo)}
+.sigue .k{font-size:13px;font-weight:600;color:var(--titulo)}
+.sigue .t{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.15;letter-spacing:-.01em}
+
+/* anchos */
+@media(min-width:680px){
+  .portada-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .autor{grid-template-columns:auto minmax(0,1fr)}
+  .sigue{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pie-in{grid-template-columns:auto minmax(0,1fr) auto}
+}
+@media(min-width:760px){
+  .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tarjetas{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .partes{grid-template-columns:repeat(var(--np,3),minmax(0,1fr))}
+  .cierre-g{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+}
+@media(min-width:900px){
+  .reco{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:64px}
+  .g-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px}
+  .dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .fase-cab{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+  .tip-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hoy-g{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+}
+@media(min-width:900px) and (min-height:620px){
+  .reco-panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px)}
+}
+@media(max-width:679px){
+  .retrato{max-width:330px}
+}
+@media(max-width:600px){
+  .ficha{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+  .ficha div{padding:14px 0}
+  .hito{grid-template-columns:18px minmax(0,1fr);gap:0 14px}
+  .hito .anio{grid-column:2;grid-row:1;text-align:left;font-size:20px;margin-bottom:2px}
+  .hito .eje{grid-column:1;grid-row:1 / span 2}
+  .hito .cont{grid-column:2;grid-row:2}
+  .paso{margin-left:calc(var(--i)*2.5%)}
+  .mapa.n12 .paso{margin-left:calc(var(--i)*1.2%)}
+  .paso a{padding:9px 12px}
+  .paso .ent{grid-column:1 / -1}
+  .fila{grid-template-columns:1fr}
+  .dia{grid-template-columns:1fr}
+  .partes{grid-column:1}
+  .dia .num{font-size:32px}
+  .tip{padding:20px 18px}
+  .tip-cab{grid-template-columns:48px minmax(0,1fr)}
+  .tip .num{font-size:34px}
+  .tip h3{font-size:21px}
+  .post-tapa .esc{width:112px}
+  .post-tapa .esc.n12{width:150px;--sube:4px;--g:3px}
+  table{font-size:13px}
+  th,td{padding:6px 4px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--linea)}
+  .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}
+  .stack td::before{content:attr(data-l);font-weight:700;color:var(--titulo);font-size:13px}
+}
+@media(max-width:479px){
+  .marca .l,.nav .nav-ext{display:none}
+  .marca .n{font-size:16px}
+  .nav a{padding:0 9px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .esc i{transition:background-color .25s ease}
+}
+</style>
+</head>
+<body>
+
+<div lang="es">
+
+<header class="cab sobre-marca">
+  <div class="cab-in">
+    <a class="marca" href="#inicio" aria-label="Santiago Brochero, ir al inicio">
+      <svg class="ruta" width="38" height="24" viewBox="0 0 160 100" aria-hidden="true"><rect class="a" x="0" y="76" width="24" height="24" rx="5"/><rect class="a" x="34" y="57" width="24" height="24" rx="5"/><rect class="a" x="68" y="38" width="24" height="24" rx="5"/><rect class="b" x="102" y="19" width="24" height="24" rx="5"/><rect class="c" x="136" y="0" width="24" height="24" rx="5"/></svg>
+      <span><span class="n">Santiago Brochero</span><span class="l">IA sin enredos.</span></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#guias" data-nav="guias">Guías</a>
+      <a href="#recorrido" data-nav="recorrido">Recorrido</a>
+      <a class="nav-ext" href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div id="inicio" data-view>
+
+<section class="portada sobre-marca">
+  <div class="portada-in">
+    <div class="portada-txt">
+      <h1 class="gancho" tabindex="-1"><span>Deja de hacerle preguntas a la IA.</span><span>Ponla <span class="palabra">a trabajar</span>.</span></h1>
+      <p class="lead">Soy Santiago Brochero. Construyo agentes de IA para empresas. Aquí regalo cómo: guías paso a paso, con los prompts que uso de verdad.</p>
+      <div class="botones"><a class="btn btn-claro" href="#guia-01">Empieza por la Guía 01</a><a class="btn btn-borde" href="#recorrido">Ver mi recorrido</a></div>
+    </div>
+    <div class="retrato"><img src="fotos/santiago-portada.webp" width="760" height="897" alt="Santiago Brochero, de brazos cruzados y sonriendo"></div>
+  </div>
+</section>
+
+<section class="band ficha-b" aria-label="En breve">
+  <dl class="ficha wrap">
+    <div><dt>Hoy</dt><dd>Consultor estratégico en IA</dd></div>
+    <div><dt>Dónde</dt><dd>Montreal</dd></div>
+    <div><dt>Idiomas</dt><dd>Español, inglés y francés</dd></div>
+    <div><dt>En línea</dt><dd><a href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">LinkedIn</a> · <a href="https://github.com/santiagobrocheroa-del" rel="noopener">GitHub</a></dd></div>
+  </dl>
+</section>
+
+<section class="band" id="guias">
+  <div class="wrap">
+    <span class="etq">El blog</span>
+    <h2>Guías para poner la IA a trabajar</h2>
+    <p class="entrada">Cada guía cubre una línea de trabajo con IA. Están completas y son gratis: no hay versión larga escondida.</p>
+    <div class="posts">
+      <article class="post">
+        <div class="post-tapa sobre-marca">
+          <span class="etq">Guía 01 · Contenido con IA</span>
+          <div class="esc" style="--n:7" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i class="fin" style="--i:6"></i></div>
+        </div>
+        <div class="post-cuerpo">
+          <h3><a href="#guia-01">De cero a tu propio agente de contenido en 14 semanas</a></h3>
+          <p>Pasas de no haber usado nunca Claude a tener un agente que cada lunes te deja el contenido de la semana listo para que lo apruebes.</p>
+          <p class="llevas"><b>Cómo es:</b> 7 fases de dos semanas, cada una con un reto de 5 días. Cada día termina en algo que funciona.</p>
+          <p class="fecha">Actualizada el 25 de noviembre de 2026</p>
+          <a class="btn btn-marca" href="#guia-01">Leer la Guía 01</a>
+        </div>
+      </article>
+      <article class="post">
+        <div class="post-tapa sobre-marca">
+          <span class="etq">Guía 02 · Prompts para Claude</span>
+          <div class="esc n12" style="--n:12" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i class="fin" style="--i:11"></i></div>
+        </div>
+        <div class="post-cuerpo">
+          <h3><a href="#guia-02">Deja de hacerle preguntas a Claude: los prompts para ponerlo a trabajar</a></h3>
+          <p>Lo que hago de verdad con Claude, contado como en un video: primero el resultado, después cómo se hace.</p>
+          <p class="llevas"><b>Cómo es:</b> doce tips, cada uno con su regalo para copiar: un prompt, una plantilla o una lista.</p>
+          <p class="fecha">Actualizada el 25 de noviembre de 2026</p>
+          <a class="btn btn-marca" href="#guia-02">Leer la Guía 02</a>
+        </div>
+      </article>
+    </div>
+    <p class="serie">Es una serie. Las próximas guías salen aquí. Para enterarte cuando salgan, <a href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">sígueme en LinkedIn</a>.</p>
+  </div>
+</section>
+
+<section class="band alt" id="recorrido">
+  <div class="wrap reco">
+    <div class="reco-panel">
+      <span class="etq">Mi recorrido</span>
+      <h2>De Cartago a Montreal</h2>
+      <p class="entrada">Siempre me he movido. Y siempre he juntado cosas que casi nunca van juntas: el negocio y los datos, la música y la estrategia, Colombia y Canadá.</p>
+      <div class="esc" id="escalera" style="--n:12" role="img" aria-label="Una escalera de 12 escalones, uno por cada parada de mi recorrido"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i class="on" style="--i:11"></i></div>
+      <p class="esc-cap"><b id="esc-anio">Hoy</b><span id="esc-titulo">Este blog</span></p>
+    </div>
+    <div>
+      <ol class="tl">
+        <li class="hito" data-anio="Origen" data-titulo="Cartago, Valle del Cauca">
+          <div class="anio">Origen</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Vida</span><h3>Cartago, Valle del Cauca</h3>
+            <p>De aquí soy. Crecí moviéndome: Bogotá, Medellín y Manizales, donde terminé el colegio.</p></div>
+        </li>
+        <li class="hito" data-anio="2017" data-titulo="Toronto">
+          <div class="anio">2017</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Estudio</span><h3>Toronto</h3>
+            <p>Me fui a aprender inglés. Después vendría el francés.</p></div>
+        </li>
+        <li class="hito" data-anio="2018" data-titulo="Universidad del Rosario">
+          <div class="anio">2018</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Estudio</span><h3>Universidad del Rosario, Bogotá</h3>
+            <p class="rol">Administración de Negocios</p>
+            <p>De ahí me quedó el orden en que pienso: primero el negocio, después la IA.</p></div>
+        </li>
+        <li class="hito" data-anio="2021" data-titulo="La cabina">
+          <div class="anio">2021</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Vida</span><h3>La cabina</h3>
+            <p class="rol">DJ de techno</p>
+            <p>Con un compañero armamos T4M e hicimos fiestas hasta 2023, mientras yo estudiaba. Hoy eso vive en la música de mis videos.</p></div>
+        </li>
+        <li class="hito" data-anio="2022" data-titulo="DirecTV Latam">
+          <div class="anio">2022</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Trabajo</span><h3>DirecTV Latam, Bogotá</h3>
+            <p class="rol">Analista de ventas de pauta</p>
+            <p>Mi primer trabajo con datos: los reportes de ventas de pauta del Mundial, en Excel.</p></div>
+        </li>
+        <li class="hito" data-anio="2023" data-titulo="AppOX, desde Bogotá">
+          <div class="anio">2023</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Trabajo</span><h3>AppOX, desde Bogotá</h3>
+            <p class="rol">Analista de datos</p>
+            <p>Automaticé la integración de los datos financieros de la empresa y sus reportes de gerencia. Ese año empecé a estudiar francés, en línea.</p></div>
+        </li>
+        <li class="hito" data-anio="2024" data-titulo="Quebec">
+          <div class="anio">2024</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Estudio</span><h3>Quebec</h3>
+            <p>Llegué a seguir con el francés, para poder entrar a la universidad.</p></div>
+        </li>
+        <li class="hito" data-anio="2025" data-titulo="HEC Montréal">
+          <div class="anio">2025</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Estudio</span><h3>HEC Montréal</h3>
+            <p class="rol">Maestría en inteligencia de negocios, con foco en IA</p>
+            <p>Empecé la maestría. Mi tema: la IA aplicada a las empresas.</p></div>
+        </li>
+        <li class="hito" data-anio="2025" data-titulo="AppOX, Montreal">
+          <div class="anio">2025</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Trabajo</span><h3>AppOX, Montreal</h3>
+            <p class="rol">Consultor estratégico en IA</p>
+            <p>Construyo agentes para empresas:</p>
+            <ul class="lista">
+              <li>Uno que cuadra las cuentas de una empresa contra el banco y las facturas.</li>
+              <li>Uno de contenido, con skills propias y un revisor.</li>
+              <li>El prototipo de un asistente para un ministerio de Quebec, que responde citando la ley.</li>
+            </ul>
+            <p>Ninguno hace nada sin que una persona apruebe.</p></div>
+        </li>
+        <li class="hito" data-anio="2026" data-titulo="Una empresa propia">
+          <div class="anio">2026</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Proyecto</span><h3>Una empresa propia</h3>
+            <p class="rol">Fundador</p>
+            <p>Fundé una empresa de servicios de IA para pymes en Colombia. Su asistente ya está en producción: responde en la web, en WhatsApp y en Instagram.</p></div>
+        </li>
+        <li class="hito" data-anio="2026" data-titulo="La tesis">
+          <div class="anio">2026</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Estudio</span><h3>La tesis</h3>
+            <p>Termino mi tesis sobre cómo las empresas crean valor adoptando la IA.</p></div>
+        </li>
+        <li class="hito hoy" data-anio="Hoy" data-titulo="Este blog">
+          <div class="anio">Hoy</div><div class="eje" aria-hidden="true"></div>
+          <div class="cont"><span class="tipo">Proyecto</span><h3>Este blog</h3>
+            <p>Empiezo a regalar lo que sé: una guía por cada línea de trabajo con IA. Van dos, la de <a href="#guia-01">contenido</a> y la de <a href="#guia-02">prompts</a>.</p></div>
+        </li>
+      </ol>
+      <p class="reco-nota">El detalle de cada cargo está en mi <a href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">LinkedIn</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cierre-g">
+    <div>
+      <p class="cierre">Guárdalo. Ahora te toca a ti.</p>
+      <p class="entrada">Empieza por el día 1 de la Guía 01. Es gratis y lo terminas hoy mismo.</p>
+      <div class="botones" style="margin-top:22px"><a class="btn btn-marca" href="#guia-01">Empezar la Guía 01</a><a class="btn btn-linea" href="#guia-02">Ir a los prompts</a></div>
+    </div>
+    <div class="banda">
+      <svg class="ruta" width="40" height="25" viewBox="0 0 160 100" aria-hidden="true"><rect class="a" x="0" y="76" width="24" height="24" rx="5"/><rect class="a" x="34" y="57" width="24" height="24" rx="5"/><rect class="a" x="68" y="38" width="24" height="24" rx="5"/><rect class="b" x="102" y="19" width="24" height="24" rx="5"/><rect class="c" x="136" y="0" width="24" height="24" rx="5"/></svg>
+      <div><div class="n">Soy Santiago.</div><span class="l">Ayudo a equipos a trabajar con IA sin enredarse.</span></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<article id="guia-01" data-view hidden>
+
+<header class="band g-portada sobre-marca">
+  <div class="wrap">
+    <div class="g-top"><a href="#guias">Todas las guías</a><span>Actualizada el 25 de noviembre de 2026</span></div>
+    <div class="g-grid">
+      <div>
+        <span class="etq">Guía 01 · Contenido con IA</span>
+        <h1 tabindex="-1">De cero a tu propio agente de contenido en 14 semanas</h1>
+        <p class="promesa">En 14 semanas pasas de no haber usado nunca Claude a tener un agente que cada lunes te deja el contenido de la semana listo para que lo apruebes. No es una lista de cursos: cada fase es un reto de 5 días, y cada día termina en algo que funciona.</p>
+        <p class="promesa q">Los cursos son de Coursera y de la academia de Anthropic. Los retos los haces sobre tu negocio real.</p>
+        <div class="botones"><a class="btn btn-claro" href="#g1-hoy">Empieza hoy: el día 1</a><a class="btn btn-borde" href="#fase-1">Ver la fase 1</a></div>
+      </div>
+      <div>
+        <p class="mapa-t">El mapa: siete fases de dos semanas. Cada una deja algo que usa la siguiente.</p>
+        <ol class="mapa">
+          <li class="paso activa" style="--i:0"><a href="#fase-1"><span class="sem">Sem 1-2</span><span class="nom">De cero a Claude <span class="hoy">· empieza aquí</span></span><span class="ent">Te llevas un Proyecto de Claude que conoce tu negocio y tu voz</span></a></li>
+          <li class="paso" style="--i:1"><a href="#fase-2"><span class="sem">Sem 3-4</span><span class="nom">Claude como agente</span><span class="ent">Un asistente que te deja el plan cada mañana</span></a></li>
+          <li class="paso" style="--i:2"><a href="#fase-3"><span class="sem">Sem 5-6</span><span class="nom">Tu máquina de contenido</span><span class="ent">Investigación, calendario, piezas y medición</span></a></li>
+          <li class="paso" style="--i:3"><a href="#fase-4"><span class="sem">Sem 7-8</span><span class="nom">Video con IA</span><span class="ent">Tus 3 primeros reels</span></a></li>
+          <li class="paso" style="--i:4"><a href="#fase-5"><span class="sem">Sem 9-10</span><span class="nom">Publicar y medir</span><span class="ent">Una prueba A/B y lo que te cuesta cada cliente</span></a></li>
+          <li class="paso" style="--i:5"><a href="#fase-6"><span class="sem">Sem 11-12</span><span class="nom">Diseña y automatiza tu agente</span><span class="ent">El plano del agente y una automatización con aprobación</span></a></li>
+          <li class="paso" style="--i:6"><a href="#fase-7"><span class="sem">Sem 13-14</span><span class="nom">Tu agente de contenido y tu demo</span><span class="ent">El agente funcionando y tu demo publicada</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap autor">
+    <img src="fotos/santiago-retrato.webp" width="360" height="360" alt="Santiago Brochero">
+    <div>
+      <span class="etq">Quién soy</span>
+      <p class="lead">Trabajo en entornos de micromanagement constante.</p>
+      <p>Revisar cada paso, pedir el informe otra vez, aprobar lo mismo dos veces. No es un problema de jefes: es que todavía no sabemos ponerle la IA a trabajar.</p>
+      <p>Hay gente que le hace preguntas a la IA y gente que la pone a trabajar. Yo me dedico a lo segundo: construyo agentes para empresas que cuadran cuentas, escriben contenido y responden citando la ley, y ninguno hace nada sin que una persona apruebe.</p>
+      <p>Vivo en Montreal, donde termino mi tesis sobre cómo las empresas crean valor adoptando la IA. Esta guía es la ruta que seguiría si empezara hoy.</p>
+      <p>Esta es la guía 01 de una serie. Cada guía cubre una línea de trabajo con IA, y esta es la de contenido.</p>
+      <p class="mas"><a href="#recorrido">Ver mi recorrido</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="g1-como">
+  <div class="wrap">
+    <span class="etq">Cómo funciona</span>
+    <h2>Cada fase es un reto de 5 días</h2>
+    <div class="tarjetas">
+      <div class="tarjeta"><h4>La clase</h4><p>El curso o los módulos que te indico. Es la parte larga.</p></div>
+      <div class="tarjeta"><h4>La práctica</h4><p>La haces sobre tu negocio, nunca sobre un ejemplo inventado.</p></div>
+      <div class="tarjeta"><h4>La entrega</h4><p>La prueba de que lo hiciste. Ningún día termina sin ella.</p></div>
+    </div>
+    <div class="dos" style="margin-top:32px">
+      <div>
+        <p>Cada fase dura dos semanas y es un reto de 5 días. Haces un día del reto cada dos o tres días. Así tienes tiempo para la clase, que es la parte larga, y la práctica no se te acumula.</p>
+        <p>Los cursos están puestos para servirle al reto. Por eso no hay cursos opcionales: cada uno aparece el día en que lo vas a usar, y en cada tabla te digo por qué está ahí.</p>
+        <h3>Tu semana</h3>
+        <div class="filas">
+          <div class="fila"><b>Clases: los cursos o módulos del reto</b><span>4 a 6 horas por semana</span></div>
+          <div class="fila"><b>Práctica y entrega de cada día del reto</b><span>45 minutos a 1 hora</span></div>
+          <div class="fila"><b>Demo, el último día de cada fase</b><span>Publicas lo que hiciste o se lo muestras a alguien</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Las reglas</h3>
+        <ol class="reglas">
+          <li>Todo se hace sobre tu negocio o tu trabajo de verdad. Con un ejemplo inventado no aprendes a decidir.</li>
+          <li>Ningún día se da por terminado sin su entrega, aunque no esté perfecta.</li>
+          <li>Si algo no se entiende, se lo preguntas a Claude en español antes de seguir. Casi todos los cursos están en inglés: activa los subtítulos en español.</li>
+          <li>IA responsable: no subes datos personales de tus clientes ni datos internos de tu empresa.</li>
+          <li>El certificado es la consecuencia, no el objetivo.</li>
+        </ol>
+      </div>
+    </div>
+    <h3>Lo que necesitas</h3>
+    <div class="filas">
+      <div class="fila"><b>Claude Pro</b><span>Es el plan con el que haces todos los retos. Las funciones de agente de las fases 2 y 7 son de los planes pagos.</span></div>
+      <div class="fila"><b>La app de Claude para computador</b><span>Para que Claude trabaje con los archivos de tu carpeta.</span></div>
+      <div class="fila"><b>Higgsfield, conectado a Claude</b><span>Para generar imágenes y tomas de video con IA en la fase 4.</span></div>
+      <div class="fila"><b>DaVinci Resolve, en su versión gratis</b><span>Para editar tus videos en la fase 4.</span></div>
+      <div class="fila"><b>Make, con una cuenta gratis</b><span>Para tu primera automatización con aprobación en la fase 6.</span></div>
+      <div class="fila"><b>Coursera</b><span>Los cursos de Anthropic son gratis. Los demás vienen con Coursera Plus.</span></div>
+      <div class="fila"><b>La cuenta de Instagram o TikTok de tu negocio</b><span>Para publicar lo que haces en los retos.</span></div>
+      <div class="fila"><b>Unos 25 dólares</b><span>Para la pauta de prueba de la fase 5.</span></div>
+      <div class="fila"><b>6 a 8 horas por semana</b><span>Las fases de video y de automatización piden un poco más.</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="fase-1">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Fase 1 · Semanas 1 y 2</span><h2>De cero a Claude</h2><p class="fase-intro">Vas a dejar de hacerle preguntas sueltas a Claude y vas a empezar a delegarle trabajo. Al final, Claude conoce tu negocio y escribe con tu voz.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Un Proyecto de Claude que conoce tu negocio y tu voz, y tu primer post hecho con IA, publicado.</p></div>
+    </div>
+    <h3>Los cursos</h3>
+    <div class="tarjetas">
+      <div class="tarjeta"><h4><a href="https://anthropic.skilljar.com/" rel="noopener">Claude 101</a></h4><div class="meta">Academia de Anthropic, gratis, 2 h 37 min</div><p>Es la herramienta por dentro: cómo pedir, Proyectos, artifacts, skills y conectores. Sin esto, el resto de la guía se queda en teoría.</p></div>
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/ai-capabilities-and-limitations" rel="noopener">AI Capabilities and Limitations</a></h4><div class="meta">Coursera, Anthropic, gratis, 4 h</div><p>Explica cómo genera las respuestas la IA, qué recuerda y cuánto pesan tus instrucciones. Con eso entiendes por qué a veces inventa y cómo corregirla.</p></div>
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/ai-fluency-framework-foundations" rel="noopener">AI Fluency: Framework &amp; Foundations</a></h4><div class="meta">Coursera, Anthropic, gratis, 3 h</div><p>Es el curso con el que Anthropic recomienda empezar. Te enseña qué delegarle a la IA, cómo pedírselo, cómo evaluar lo que te entrega y cómo responder por lo que publicas.</p></div>
+    </div>
+    <h3>El reto de 5 días</h3>
+    <div class="dias">
+      <article class="dia"><div class="num"><span class="vh">Día </span>1</div><h4>Pedir bien</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Las lecciones de Claude 101 sobre cómo pedir.</p></div><div class="parte"><b>Práctica</b><p>Pídele a Claude un post sobre tu negocio, sin más contexto. Después pídele el mismo post diciéndole qué sí quieres, qué no quieres y con un ejemplo de un post que te guste.</p></div><div class="parte"><b>Entregas</b><p>Las dos versiones, lado a lado.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>2</div><h4>Tu Proyecto y tu «sobre mí»</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Las lecciones de Claude 101 sobre Proyectos, artifacts y skills.</p></div><div class="parte"><b>Práctica</b><p>Crea un Proyecto para tu negocio y súbele un «sobre mí»: qué vendes, a quién, qué problema resuelves y tres publicaciones que te gusten.</p></div><div class="parte"><b>Entregas</b><p>El Proyecto creado.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>3</div><h4>Dónde se equivoca la IA</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>AI Capabilities and Limitations, completo.</p></div><div class="parte"><b>Práctica</b><p>Dentro del Proyecto, pídele a Claude cinco datos de tu sector con cifras. Verifica tres en internet y marca cuáles inventó o no podía saber.</p></div><div class="parte"><b>Entregas</b><p>La respuesta con tus marcas.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>4</div><h4>Tu voz</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>AI Fluency: Framework &amp; Foundations, hasta el módulo de cómo describir lo que quieres.</p></div><div class="parte"><b>Práctica</b><p>Pídele: «Entrevístame para definir la voz de mi marca. Hazme una pregunta a la vez y al final escríbela en una página, con las palabras que uso y las que nunca uso».</p></div><div class="parte"><b>Entregas</b><p>Tu voz de marca, guardada en el Proyecto.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>5</div><h4>Tu primera pieza</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>El resto de AI Fluency, sobre cómo evaluar lo que te entrega la IA.</p></div><div class="parte"><b>Práctica</b><p>Haz un post en el Proyecto y evalúalo con tres preguntas: ¿suena a mí?, ¿hay algo inventado?, ¿por qué alguien lo guardaría? Corrige y publícalo.</p></div><div class="parte"><b>Entregas</b><p>El enlace del post.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="fase-2">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Fase 2 · Semanas 3 y 4</span><h2>Claude como agente</h2><p class="fase-intro">Hasta aquí Claude te responde. Desde aquí trabaja: abre tus archivos, usa tus herramientas, sigue tus skills y te entrega el trabajo hecho. Al final tienes un asistente que te deja el plan de contenido cada mañana.</p><p>Claude Cowork ahora es parte de Claude. Los cursos todavía usan ese nombre, y lo que enseñan sigue sirviendo.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Un asistente que conoce tu voz, trabaja con tus archivos y te deja el plan cada mañana.</p></div>
+    </div>
+    <h3>Los cursos</h3>
+    <div class="tarjetas">
+      <div class="tarjeta"><h4><a href="https://anthropic.skilljar.com/introduction-to-claude-cowork" rel="noopener">Introduction to Claude Cowork</a></h4><div class="meta">Academia de Anthropic, gratis, 2 h 44 min</div><p>Es el curso oficial. Te enseña a entregarle una tarea a Claude, a dejar que la planee y la ejecute, y a guiarla mientras trabaja con tus archivos.</p></div>
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/cloud-cowork-for-automating-processes" rel="noopener">Claude Cowork for Automating Processes</a></h4><div class="meta">Coursera, SkillsBooster Academy, 4 h; aquí usas los módulos 1, 2, 3 y 5</div><p>Es la práctica con archivos: ordenar carpetas, sacar datos de documentos y armar una rutina diaria que corre sola. Es la base de tu asistente.</p></div>
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/claude-cowork-skills-plugins-workflow-automation" rel="noopener">Claude Cowork, Skills and Plugins for Workflow Automation</a></h4><div class="meta">Coursera, Dr. Ryan Ahmed, 4 h</div><p>Conectores, skills y plugins. Aquí aprendes a convertir tu voz en una skill y a conectar Claude con tus herramientas. Tiene 4,7 de 5 con 20 reseñas.</p></div>
+    </div>
+    <h3>El reto de 5 días</h3>
+    <div class="dias">
+      <article class="dia"><div class="num"><span class="vh">Día </span>1</div><h4>De chat a sesión de trabajo</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Introduction to Claude Cowork, completo.</p></div><div class="parte"><b>Práctica</b><p>Instala la app de Claude, dale una carpeta con tu material (fotos, textos e ideas sueltas) y pídele que la ordene por tema y te cuente qué hizo.</p></div><div class="parte"><b>Entregas</b><p>La carpeta ordenada.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>2</div><h4>Tus archivos trabajan para ti</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Claude Cowork for Automating Processes, módulos 1 a 3.</p></div><div class="parte"><b>Práctica</b><p>Pásale capturas de comentarios, notas y mensajes de clientes, y pídele una tabla de ideas de contenido con tema, formato y para qué cliente es cada una.</p></div><div class="parte"><b>Entregas</b><p>La tabla de ideas.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>3</div><h4>Tu skill de voz</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Claude Cowork, Skills and Plugins, la parte de skills.</p></div><div class="parte"><b>Práctica</b><p>Convierte tu voz de marca de la fase 1 en una skill. Pide el mismo post con la skill y sin ella, y compáralos.</p></div><div class="parte"><b>Entregas</b><p>La skill y la comparación.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>4</div><h4>Conecta tus herramientas</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>El mismo curso, la parte de conectores y plugins.</p></div><div class="parte"><b>Práctica</b><p>Conecta Drive o Notion y pídele a Claude que pase allá tu tabla de ideas.</p></div><div class="parte"><b>Entregas</b><p>Tu base de ideas en Drive o Notion.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>5</div><h4>Tu asistente de cada mañana</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Claude Cowork for Automating Processes, módulo 5, el de la rutina diaria.</p></div><div class="parte"><b>Práctica</b><p>Programa una tarea en Claude que cada mañana te deje la idea del día, un borrador con tu voz y la red donde conviene publicarlo.</p></div><div class="parte"><b>Entregas</b><p>El primer plan que te llegó solo.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fase-3">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Fase 3 · Semanas 5 y 6</span><h2>Tu máquina de contenido</h2><p class="fase-intro">Publicar no puede depender de que se te ocurra algo. Aquí armas un sistema que investiga lo que dicen tus clientes, lo vuelve contenido y aprende de lo que funciona. La materia prima no sale de tu imaginación: sale de las palabras exactas de tus clientes.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Tu máquina de contenido en tu carpeta: investigación, ideas, calendario, piezas y medición.</p></div>
+    </div>
+    <h3>Los cursos</h3>
+    <div class="tarjetas">
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/ai-fluency-for-creative-work" rel="noopener">AI Fluency for Creative Work</a></h4><div class="meta">Coursera, Anthropic, gratis, 5 h</div><p>Va primero porque decide qué parte del contenido haces tú y cuál le pasas a la IA. Así tu máquina no saca contenido genérico.</p></div>
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/claude-ai-content-marketing" rel="noopener">Claude AI for Content Creation and Marketing</a></h4><div class="meta">Coursera, LearnKartS, 5 h; aquí usas los módulos 7, 4 y 5</div><p>Es la producción completa con Claude. El módulo 7 es audiencia, persona y embudo; el 4, redes y calendarios; el 5, guiones de video.</p></div>
+    </div>
+    <h3>El reto de 5 días</h3>
+    <div class="dias">
+      <article class="dia"><div class="num"><span class="vh">Día </span>1</div><h4>Qué es tuyo y qué es de Claude</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>AI Fluency for Creative Work, completo.</p></div><div class="parte"><b>Práctica</b><p>Haz dos listas. En la tuya van tus historias, tus opiniones y tu cara a cámara. En la de Claude van investigar, ordenar y sacar los primeros borradores.</p></div><div class="parte"><b>Entregas</b><p>Tus dos listas.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>2</div><h4>Investiga con la voz de tu cliente</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Claude AI for Content Creation and Marketing, módulo 7.</p></div><div class="parte"><b>Práctica</b><p>Junta entre 20 y 30 comentarios, reseñas, mensajes o preguntas reales de tus clientes. Pídele a Claude: «Agrupa esto en dolores. Para cada uno dame las palabras exactas que usan mis clientes y una idea de contenido».</p></div><div class="parte"><b>Entregas</b><p>Tu mapa de dolores.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>3</div><h4>Ideas y calendario</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Módulo 4.</p></div><div class="parte"><b>Práctica</b><p>Con el mapa, pídele 3 o 4 pilares de contenido y 20 ideas. Escoge 12 y pídele el calendario de 4 semanas en tu Drive o tu Notion.</p></div><div class="parte"><b>Entregas</b><p>El calendario.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>4</div><h4>Crea</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Módulo 5.</p></div><div class="parte"><b>Práctica</b><p>Con tu skill de voz, pídele 8 posts y 5 guiones de reels de 30 a 45 segundos, con el gancho en los primeros 3 segundos. Tú corriges cada pieza.</p></div><div class="parte"><b>Entregas</b><p>Las 13 piezas corregidas.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>5</div><h4>Mide para que la máquina aprenda</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Vuelve a la parte de embudo del módulo 7.</p></div><div class="parte"><b>Práctica</b><p>Define con Claude qué vas a mirar de cada pieza (guardados, compartidos y comentarios con preguntas) y arma la tabla donde lo anotas. Cada semana, lo que mejor funcionó vuelve como idea nueva.</p></div><div class="parte"><b>Entregas</b><p>Tu tabla de medición.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="fase-4">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Fase 4 · Semanas 7 y 8</span><h2>Video con IA</h2><p class="fase-intro">Tus guiones se vuelven reels. La regla de esta fase: la IA se encarga de lo repetitivo y las decisiones son tuyas. Claude escribe y planea, la IA genera las tomas que no puedes grabar y tú editas.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Tus 3 primeros reels, hechos con un flujo que puedes repetir cada semana.</p></div>
+    </div>
+    <h3>Los cursos</h3>
+    <div class="tarjetas">
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/specializations/davinciresolve" rel="noopener">DaVinci Resolve 19 Masterclass: Video Editing Basics</a></h4><div class="meta">Coursera, Skillshare, 8 h</div><p>DaVinci Resolve es un editor profesional con versión gratis. El curso te lleva de cero a editar y exportar un video de 30 a 60 segundos: línea de tiempo, cortes, transiciones y textos.</p></div>
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/genai-for-content-creation" rel="noopener">GenAI for Content Creation: Claude, Nano Banana &amp; Veo</a></h4><div class="meta">Coursera, Starweaver, 5 h</div><p>Es el flujo completo de un video con IA: guion con tiempos y storyboard en Claude, imágenes y video generados, y cuándo avisar que algo se hizo con IA. Es de nivel intermedio, por eso va después de la fase 3.</p></div>
+    </div>
+    <h3>El reto de 5 días</h3>
+    <div class="dias">
+      <article class="dia"><div class="num"><span class="vh">Día </span>1</div><h4>Guion con tiempos</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>GenAI for Content Creation, módulos 1 y 2.</p></div><div class="parte"><b>Práctica</b><p>Pídele a Claude que convierta 3 de tus guiones en guiones con tiempos: el gancho antes del segundo 3, el desarrollo y el cierre. Que te arme también la lista de tomas: cuáles grabas tú y cuáles genera la IA.</p></div><div class="parte"><b>Entregas</b><p>3 guiones con su lista de tomas.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>2</div><h4>Graba</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>DaVinci Resolve, la primera parte: proyecto, línea de tiempo y cortes.</p></div><div class="parte"><b>Práctica</b><p>Graba con el celular todos tus ganchos y cierres de una vez, con la misma luz y en el mismo lugar.</p></div><div class="parte"><b>Entregas</b><p>Tus clips, ordenados en tu carpeta.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>3</div><h4>Genera lo que no puedes grabar</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>GenAI for Content Creation, módulos 3 y 4.</p></div><div class="parte"><b>Práctica</b><p>Genera desde Claude las tomas de apoyo de tu lista.</p></div><div class="parte"><b>Entregas</b><p>Las tomas generadas.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>4</div><h4>Edita</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>DaVinci Resolve, la segunda parte: transiciones, textos y exportar.</p></div><div class="parte"><b>Práctica</b><p>Arma el primer corte de los 3 reels en vertical 9:16, con subtítulos cortos.</p></div><div class="parte"><b>Entregas</b><p>Los 3 cortes.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>5</div><h4>Revisa y exporta</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Hoy no hay; hoy decides tú.</p></div><div class="parte"><b>Práctica</b><p>Revisa cada reel con tres preguntas: ¿el gancho se dice antes del segundo 3?, ¿se entiende sin sonido?, ¿lleva la etiqueta de contenido hecho con IA si usaste tomas generadas? Exporta.</p></div><div class="parte"><b>Entregas</b><p>3 reels listos para publicar.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fase-5">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Fase 5 · Semanas 9 y 10</span><h2>Publicar y medir</h2><p class="fase-intro">Publicas en más de una red, pones a prueba tu contenido con poca plata y haces la cuenta que casi nadie hace: cuánto te costó cada cliente.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Tu contenido publicado, una prueba A/B hecha y lo que te cuesta cada cliente.</p></div>
+    </div>
+    <h3>Los cursos</h3>
+    <div class="tarjetas">
+      <div class="tarjeta"><h4>Claude AI for Marketing, curso 3 de <a href="https://www.coursera.org/specializations/generativeai-for-digital-marketing" rel="noopener">Generative AI for Digital Marketing</a></h4><div class="meta">Coursera, SkillsBooster Academy, 4 h</div><p>Te enseña a armar con Claude una estrategia para varios canales. Así adaptas una misma pieza a cada red sin rehacerla.</p></div>
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/genai-in-social-media-marketing" rel="noopener">GenAI in Social Media Marketing</a></h4><div class="meta">Coursera, Meta, 5 h</div><p>Es de Meta: cómo usar la IA en tu estrategia de redes, para entender a tu público y para crear anuncios con sus herramientas. Tiene 4,7 de 5 con 64 reseñas.</p></div>
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/measure-and-optimize-social-media-marketing-campaigns" rel="noopener">Measure and Optimize Social Media Marketing Campaigns</a></h4><div class="meta">Coursera, Meta; el curso completo son unas 10 h, aquí solo el módulo 3</div><p>El módulo 3 es el de pruebas A/B: cómo saber, con números, cuál de dos versiones funcionó mejor.</p></div>
+    </div>
+    <h3>El reto de 5 días</h3>
+    <div class="dias">
+      <article class="dia"><div class="num"><span class="vh">Día </span>1</div><h4>Una pieza, varias redes</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Claude AI for Marketing, completo.</p></div><div class="parte"><b>Práctica</b><p>Pídele a Claude que adapte tus 3 reels y 4 de tus posts a Instagram y a TikTok: texto, título y hashtags para cada red.</p></div><div class="parte"><b>Entregas</b><p>Las versiones por red.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>2</div><h4>Publica</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>GenAI in Social Media Marketing, la primera mitad: la IA en tu estrategia y en el estudio de tu público.</p></div><div class="parte"><b>Práctica</b><p>Programa todo en tu calendario de publicación.</p></div><div class="parte"><b>Entregas</b><p>Los enlaces de lo publicado.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>3</div><h4>Prueba A/B</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Measure and Optimize, módulo 3.</p></div><div class="parte"><b>Práctica</b><p>Publica dos versiones del mismo reel con distinto gancho, a la misma hora y para el mismo público.</p></div><div class="parte"><b>Entregas</b><p>Las dos versiones publicadas.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>4</div><h4>Pauta pequeña</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>GenAI in Social Media Marketing, la segunda mitad: las herramientas de IA de Meta para anuncios.</p></div><div class="parte"><b>Práctica</b><p>Pon 5 dólares al día durante 5 días, 25 en total, en la versión que mejor va.</p></div><div class="parte"><b>Entregas</b><p>La campaña creada.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>5</div><h4>Haz la cuenta</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Hoy no hay; hoy decides tú.</p></div><div class="parte"><b>Práctica</b><p>Cuando termine la pauta, pégale los resultados a Claude. Lo que gastaste dividido entre los clientes que llegaron es lo que te costó cada uno. Pídele también qué cambiaría y lleva eso a tu máquina de contenido.</p></div><div class="parte"><b>Entregas</b><p>Un reporte de una página.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="fase-6">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Fase 6 · Semanas 11 y 12</span><h2>Diseña y automatiza tu agente</h2><p class="fase-intro">Antes de construir un agente, decides si de verdad lo necesitas. Aquí aprendes a distinguir un agente de una automatización y armas la primera con un punto donde tú apruebas. Un agente que sirve no es el que hace todo solo: es el que sabe qué no debe hacer solo.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>El plano de tu agente y una automatización con aprobación humana, probada.</p></div>
+    </div>
+    <h3>Los cursos</h3>
+    <div class="tarjetas">
+      <div class="tarjeta"><h4>Agents and Agentic AI: Fundamentals, Use Cases, and Tools, curso 1 de <a href="https://www.coursera.org/specializations/ai-agent-for-dummies" rel="noopener">AI Agents for Dummies</a></h4><div class="meta">Coursera, SkillUp, 6 h</div><p>Te enseña en qué se diferencia un agente de un chatbot y de una automatización. Terminas con el plano de tu agente: objetivo, herramientas, pasos, aprobaciones, límites y cómo sabes que funcionó.</p></div>
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/build-ai-agents-without-coding" rel="noopener">Build AI Agents Without Coding</a>, curso 2 de la misma especialización</h4><div class="meta">Coursera, SkillUp, 7 h</div><p>Construyes agentes sin programar en Make, con una cuenta gratis. Todos llevan un punto de aprobación humana, y el proyecto final exige pruebas.</p></div>
+    </div>
+    <h3>El reto de 5 días</h3>
+    <div class="dias">
+      <article class="dia"><div class="num"><span class="vh">Día </span>1</div><h4>¿Agente o automatización?</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Agents and Agentic AI, la primera mitad.</p></div><div class="parte"><b>Práctica</b><p>Haz la lista de todo lo que todavía haces a mano en tu semana de contenido. Al lado de cada tarea, marca si necesita decidir (agente) o solo repetir pasos (automatización).</p></div><div class="parte"><b>Entregas</b><p>Tu lista marcada.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>2</div><h4>El plano</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>La segunda mitad del mismo curso.</p></div><div class="parte"><b>Práctica</b><p>Escribe el plano de tu agente de contenido en una página: objetivo, herramientas, pasos, dónde apruebas tú, qué nunca hace y cómo sabes que funcionó.</p></div><div class="parte"><b>Entregas</b><p>El plano.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>3</div><h4>Tu primera automatización</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Build AI Agents Without Coding, módulos 1 y 2.</p></div><div class="parte"><b>Práctica</b><p>Arma en Make un flujo simple: cuando marcas una idea como aprobada en Notion, te llega el borrador por correo.</p></div><div class="parte"><b>Entregas</b><p>El flujo funcionando.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>4</div><h4>Con aprobación humana</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Módulos 3 y 4.</p></div><div class="parte"><b>Práctica</b><p>Agrega el paso donde tú apruebas y una salida segura para cuando algo falle. Pruébalo con un caso normal y con uno raro.</p></div><div class="parte"><b>Entregas</b><p>El flujo con aprobación y tus dos pruebas.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>5</div><h4>Pruébalo en serio</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Módulo 5, el proyecto final.</p></div><div class="parte"><b>Práctica</b><p>Corre 5 casos de prueba y anota qué salió bien, qué falló y qué corregiste.</p></div><div class="parte"><b>Entregas</b><p>Tu registro de pruebas.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fase-7">
+  <div class="wrap">
+    <div class="fase-cab">
+      <div><span class="etq">Fase 7 · Semanas 13 y 14</span><h2>Tu agente de contenido y tu demo</h2><p class="fase-intro">Lo que hiciste a mano durante 12 semanas, ahora lo hace un agente cada lunes. Tú solo apruebas. El último día es tu demo: muestras el antes y el después.</p></div>
+      <div class="destacado"><h3>Te llevas</h3><p>Tu agente de contenido funcionando y tu demo publicada.</p></div>
+    </div>
+    <h3>Los cursos</h3>
+    <div class="tarjetas">
+      <div class="tarjeta"><h4><a href="https://www.coursera.org/learn/build-your-personal-agent" rel="noopener">Capstone Course: Build Your Personal Agent</a></h4><div class="meta">Coursera, Dr. Ryan Ahmed, 8 h; aquí usas los módulos 1, 2, 3 y 6</div><p>Armas tu propio agente con Claude: sus instrucciones, su memoria, sus conexiones a Notion, Gmail y tu calendario, y automatizaciones como una máquina de contenido. Es el curso más técnico de la guía: también usa Claude Code.</p></div>
+      <div class="tarjeta"><h4><a href="https://anthropic.skilljar.com/ai-fluency-for-small-businesses" rel="noopener">AI Fluency for Small Businesses</a></h4><div class="meta">Coursera o academia de Anthropic, gratis, 4 h</div><p>Es tu siguiente paso: cómo llevar la IA al resto del negocio, con una persona revisando lo que importa. Anthropic lo hizo con pequeños negocios reales.</p></div>
+    </div>
+    <h3>El reto de 5 días</h3>
+    <div class="dias">
+      <article class="dia"><div class="num"><span class="vh">Día </span>1</div><h4>Las instrucciones de tu agente</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Build Your Personal Agent, módulos 1 y 2, sobre cómo se arma un agente.</p></div><div class="parte"><b>Práctica</b><p>Con tu plano de la fase 6, escribe las instrucciones de tu agente de contenido: quién es, qué hace cada lunes, qué lee antes de escribir y qué nunca hace.</p></div><div class="parte"><b>Entregas</b><p>El archivo de instrucciones.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>2</div><h4>Conéctalo</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Módulo 3, conectar Notion, Gmail y el calendario.</p></div><div class="parte"><b>Práctica</b><p>Conecta tu agente con tu máquina de contenido, tu skill de voz y tu tabla de medición.</p></div><div class="parte"><b>Entregas</b><p>El agente con todo conectado.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>3</div><h4>La máquina corre sola</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>Módulo 6, la máquina de contenido y el reporte semanal.</p></div><div class="parte"><b>Práctica</b><p>Programa una tarea de Claude para los lunes. El agente lee lo que mejor funcionó la semana anterior, propone 3 posts, 1 guion de reel y sus hashtags, y te los deja para aprobar.</p></div><div class="parte"><b>Entregas</b><p>La primera corrida.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>4</div><h4>El resto del negocio</h4>
+        <div class="partes" style="--np:3"><div class="parte"><b>Clase</b><p>AI Fluency for Small Businesses, completo.</p></div><div class="parte"><b>Práctica</b><p>Escoge las 3 tareas del negocio que le delegarías después y escribe el plano de cada una en una línea.</p></div><div class="parte"><b>Entregas</b><p>Tu lista de próximos agentes.</p></div></div>
+      </article>
+      <article class="dia"><div class="num"><span class="vh">Día </span>5</div><h4>Demo</h4>
+        <div class="partes" style="--np:2"><div class="parte"><b>Práctica</b><p>Publica la semana que hizo tu agente, aprobada por ti, y cuenta el antes y el después: cuántas horas te tomaba una semana de contenido y cuántas te toma ahora.</p></div><div class="parte"><b>Entregas</b><p>Tu demo publicada.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="band alt" id="g1-hoy">
+  <div class="wrap hoy-g">
+    <div>
+      <span class="etq">Qué haces hoy</span>
+      <h2>Haz hoy el día 1 de la fase 1</h2>
+      <p class="entrada">Las lecciones de <a href="https://anthropic.skilljar.com/" rel="noopener">Claude 101</a> sobre cómo pedir y la práctica de pedir el mismo post dos veces. Es gratis y lo terminas hoy mismo.</p>
+      <p>Las próximas guías salen en este blog. Para enterarte cuando salgan, sígueme en LinkedIn.</p>
+      <div class="botones" style="margin-top:20px"><a class="btn btn-marca" href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">Sígueme en LinkedIn</a><a class="btn btn-linea" href="#guia-02">Leer la Guía 02</a></div>
+    </div>
+    <div class="cierre-card">
+      <p class="cierre">Guárdala. Ahora te toca a ti.</p>
+      <div class="banda">
+        <svg class="ruta" width="40" height="25" viewBox="0 0 160 100" aria-hidden="true"><rect class="a" x="0" y="76" width="24" height="24" rx="5"/><rect class="a" x="34" y="57" width="24" height="24" rx="5"/><rect class="a" x="68" y="38" width="24" height="24" rx="5"/><rect class="b" x="102" y="19" width="24" height="24" rx="5"/><rect class="c" x="136" y="0" width="24" height="24" rx="5"/></svg>
+        <div><div class="n">Soy Santiago.</div><span class="l">Ayudo a equipos a trabajar con IA sin enredarse.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="g1-fuentes">
+  <div class="wrap">
+    <span class="etq">Fuentes</span>
+    <ul class="fuentes">
+      <li><a href="https://blog.coursera.org/10-free-anthropic-ai-courses-launch-today-on-coursera-with-more-coming-each-month-to-help-learners-stay-current/" rel="noopener">Coursera: 10 cursos gratis de Anthropic, 5 de octubre de 2026</a></li>
+      <li><a href="https://anthropic.skilljar.com/" rel="noopener">Academia de Anthropic</a>: <a href="https://anthropic.skilljar.com/introduction-to-claude-cowork" rel="noopener">Introduction to Claude Cowork</a> y <a href="https://anthropic.skilljar.com/ai-fluency-for-small-businesses" rel="noopener">AI Fluency for Small Businesses</a></li>
+      <li>Duración y requisitos de los cursos de la academia: <a href="https://aicatalyst.stanford.edu/tracks/anthropic-claude-essentials" rel="noopener">Stanford AI Catalyst, Claude essentials</a> y <a href="https://aicatalyst.stanford.edu/library/lib_6302e94421b8" rel="noopener">Stanford AI Catalyst, Introduction to Claude Cowork</a></li>
+      <li>Las fichas de cada curso en Coursera, enlazadas en las tablas, consultadas el 25 de noviembre de 2026</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="band sigue-b" aria-label="Sigue leyendo">
+  <div class="wrap sigue">
+    <a href="#guia-02"><span class="k">Sigue con la Guía 02</span><span class="t">Deja de hacerle preguntas a Claude: los prompts para ponerlo a trabajar</span></a>
+    <a href="#recorrido"><span class="k">Quién escribe</span><span class="t">Mi recorrido, de Cartago a Montreal</span></a>
+  </div>
+</nav>
+
+</article>
+
+<article id="guia-02" data-view hidden>
+
+<header class="band g-portada sobre-marca">
+  <div class="wrap">
+    <div class="g-top"><a href="#guias">Todas las guías</a><span>Actualizada el 25 de noviembre de 2026</span></div>
+    <div class="g-grid">
+      <div>
+        <span class="etq">Guía 02 · Prompts para Claude</span>
+        <h1 tabindex="-1">Deja de hacerle preguntas a Claude: los prompts para ponerlo a trabajar</h1>
+        <p class="promesa">Un prompt bueno no le pregunta a Claude: le encarga trabajo. Aquí van los prompts que uso para eso, listos para copiar. Cada uno dice qué te deja, cuándo usarlo y qué cambiarle para que sea tuyo.</p>
+        <p class="promesa q">Son prompts de alto nivel. No porque sean largos, sino porque usan lo que Claude hace mejor: contexto, estructura, criterio y herramientas. Todos salen de la documentación de Anthropic y de lo que uso cada día en mi trabajo.</p>
+        <div class="botones"><a class="btn btn-claro" href="#g2-hoy">Empieza hoy: el tip 1</a><a class="btn btn-borde" href="#tips">Ver los doce tips</a></div>
+      </div>
+      <div>
+        <p class="mapa-t">El mapa: doce tips. Cada uno con su regalo para copiar.</p>
+        <ol class="mapa n12">
+          <li class="paso activa" style="--i:0"><a href="#tip-1"><span class="sem">01</span><span class="nom">Que Claude te entreviste <span class="hoy">· el de hoy</span></span></a></li>
+          <li class="paso" style="--i:1"><a href="#tip-2"><span class="sem">02</span><span class="nom">Tu voz en una skill</span></a></li>
+          <li class="paso" style="--i:2"><a href="#tip-3"><span class="sem">03</span><span class="nom">Claude conectado a tus cuentas</span></a></li>
+          <li class="paso" style="--i:3"><a href="#tip-4"><span class="sem">04</span><span class="nom">Un reporte solo, cada lunes</span></a></li>
+          <li class="paso" style="--i:4"><a href="#tip-5"><span class="sem">05</span><span class="nom">Que pregunte hasta tener la especificación</span></a></li>
+          <li class="paso" style="--i:5"><a href="#tip-6"><span class="sem">06</span><span class="nom">Una prueba que debe pasar</span></a></li>
+          <li class="paso" style="--i:6"><a href="#tip-7"><span class="sem">07</span><span class="nom">El revisor que no vio cómo se escribió</span></a></li>
+          <li class="paso" style="--i:7"><a href="#tip-8"><span class="sem">08</span><span class="nom">Las reglas van en un hook</span></a></li>
+          <li class="paso" style="--i:8"><a href="#tip-9"><span class="sem">09</span><span class="nom">Documentos largos: citas primero</span></a></li>
+          <li class="paso" style="--i:9"><a href="#tip-10"><span class="sem">10</span><span class="nom">Permiso de decir «no sé»</span></a></li>
+          <li class="paso" style="--i:10"><a href="#tip-11"><span class="sem">11</span><span class="nom">Tres caminos y una recomendación</span></a></li>
+          <li class="paso" style="--i:11"><a href="#tip-12"><span class="sem">12</span><span class="nom">Dos palabras: «sé ambicioso»</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap autor">
+    <img src="fotos/santiago-retrato.webp" width="360" height="360" alt="Santiago Brochero">
+    <div>
+      <span class="etq">Quién soy</span>
+      <p class="lead">Trabajo en entornos de micromanagement constante.</p>
+      <p>Revisar cada paso, pedir el informe otra vez, aprobar lo mismo dos veces. No es un problema de jefes: es que todavía no sabemos ponerle la IA a trabajar.</p>
+      <p>Hay gente que le hace preguntas a la IA y gente que la pone a trabajar. Yo me dedico a lo segundo: construyo agentes para empresas que cuadran cuentas, escriben contenido y responden citando la ley, y ninguno hace nada sin que una persona apruebe.</p>
+      <p>Vivo en Montreal, donde termino mi tesis sobre cómo las empresas crean valor adoptando la IA. Estos son los prompts con los que hago ese trabajo.</p>
+      <p>Esta es la guía 02 de una serie. Cada guía cubre una línea de trabajo con IA: la 01 es la de contenido y esta es la de cómo pedirle a Claude.</p>
+      <p class="mas"><a href="#recorrido">Ver mi recorrido</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="g2-como">
+  <div class="wrap">
+    <span class="etq">Cómo usar esta guía</span>
+    <h2>Cada tip trae su regalo</h2>
+    <div class="tarjetas">
+      <div class="tarjeta"><h4>Primero el resultado</h4><p>Cada tip es algo que hago de verdad con Claude, contado como lo cuento en un video: qué pasa cuando lo haces.</p></div>
+      <div class="tarjeta"><h4>Después, cómo se hace</h4><p>Tres o cuatro pasos, sin relleno. Lo que cambias para que sea tuyo está entre corchetes.</p></div>
+      <div class="tarjeta"><h4>Y el regalo, para copiar</h4><p>Un prompt, un paso a paso o una lista. Está completo: no hay versión larga escondida.</p></div>
+    </div>
+    <p style="margin-top:28px;max-width:62ch">Dos reglas. Todo lo pruebas sobre tu negocio o tu trabajo de verdad, no sobre un ejemplo inventado. Y nunca le subes a Claude datos personales de tus clientes ni datos internos de tu empresa.</p>
+  </div>
+</section>
+
+<section class="band" id="tips">
+  <div class="wrap">
+    <span class="etq">Los doce tips</span>
+    <h2>Lo que hago con Claude, y cómo lo copias</h2>
+    <div class="tips">
+
+      <article class="tip" id="tip-1">
+        <div class="tip-cab"><div class="num">1</div><h3>Que Claude te entreviste antes de escribir nada</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">Le pedí el mismo post dos veces. La primera, sin contarle quién soy: me dio uno de manual. La segunda, después de que me entrevistara: parecía escrito por mí.</p>
+            <p>La diferencia no fue el modelo. Fue el contexto. Anthropic lo dice en su guía: trata a Claude como a un empleado brillante que acaba de llegar y no conoce tu negocio. En vez de explicárselo todo tú, deja que pregunte.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>Abre una conversación nueva y pega el prompt.</li>
+              <li>Responde una pregunta a la vez, con datos reales de tu negocio.</li>
+              <li>Cuando Claude diga que ya tiene suficiente, pídele el texto.</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">El prompt</span>
+<pre>Antes de escribir nada, entrevístame. Hazme una pregunta a la vez sobre mi negocio, a quién le vendo, cómo escribo y qué quiero lograr con este texto. No supongas nada que no te haya dicho. Cuando tengas suficiente para escribirlo bien, dime qué entendiste en cinco líneas y espera mi visto bueno antes de escribir.</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-2">
+        <div class="tip-cab"><div class="num">2</div><h3>Tu voz en un archivo: una skill</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">Mi voz vive en un archivo. Claude lo lee antes de escribir cualquier cosa a mi nombre, y yo corrijo mucho menos.</p>
+            <p>Una skill es eso: instrucciones guardadas que Claude carga cuando la tarea las necesita, sin que se las repitas en cada conversación. La mía salió de una entrevista como la del tip 1, afinada en varias rondas con ejemplos.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>Con la entrevista del tip 1 hecha, pídele a Claude: «Escribe mi voz en una página con esta estructura», y pégale la plantilla.</li>
+              <li>Corrige lo que no suene a ti. Agrega un texto tuyo que te guste como ejemplo aprobado.</li>
+              <li>Guárdala como skill en Claude o, si no quieres enredarte todavía, en las instrucciones de tu Proyecto.</li>
+              <li>Cada texto nuevo: pídelo y revísalo contra la lista «Nunca».</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">La plantilla de la skill</span>
+<pre># La voz de [tu nombre]
+
+## En una frase
+Cómo le hablas a quien te lee, en una línea.
+
+## Quién habla y a quién
+De tú o de usted. Quién es el lector. Cuándo apareces tú.
+
+## Tono
+Tres rasgos, cada uno con un ejemplo de una frase tuya.
+
+## Reglas de la frase
+Largo de las frases y de los párrafos. Signos que no usas. Cómo tratas los términos técnicos.
+
+## Nunca
+Las palabras y muletillas que no quieres ver.
+
+## Llamado y cierre
+Cómo terminas siempre.
+
+## Un ejemplo aprobado
+Un texto tuyo, completo, que suena a ti.</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-3">
+        <div class="tip-cab"><div class="num">3</div><h3>Conecta Claude a tus cuentas y deja de copiar y pegar</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">Dejé de copiar correos para pegárselos a Claude. Lo conecté a Gmail, a Drive y a Notion, y ahora le pido las cosas con los datos ya adentro.</p>
+            <p>Un conector le da a Claude permiso de leer, y a veces de actuar, en una herramienta tuya. La regla que me evita sustos: leer puede, enviar o publicar solo con mi aprobación.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>En Claude, entra a Personalizar y luego a Conectores, y conecta la primera herramienta.</li>
+              <li>Para cada herramienta, deja «Siempre preguntar» en todo lo que envíe, publique o borre.</li>
+              <li>Prueba con una tarea de lectura: «Lee los últimos cinco correos de [cliente] y hazme una lista de lo que quedó pendiente».</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">La lista de conectores que uso y para qué</span>
+            <div class="scroll"><table class="stack">
+              <thead><tr><th>Conector</th><th>Para qué lo uso</th><th>Qué nunca hace solo</th></tr></thead>
+              <tbody>
+                <tr><td data-l="Conector"><b>Gmail</b></td><td data-l="Para qué">Leer hilos y redactar respuestas</td><td data-l="Nunca solo">Enviar</td></tr>
+                <tr><td data-l="Conector"><b>Google Drive</b></td><td data-l="Para qué">Leer y crear documentos y hojas</td><td data-l="Nunca solo">Compartir</td></tr>
+                <tr><td data-l="Conector"><b>Notion</b></td><td data-l="Para qué">Mi tablero de contenido y mis notas</td><td data-l="Nunca solo">Borrar</td></tr>
+                <tr><td data-l="Conector"><b>Metricool</b></td><td data-l="Para qué">Métricas de las redes y programación</td><td data-l="Nunca solo">Publicar</td></tr>
+                <tr><td data-l="Conector"><b>Zernio</b></td><td data-l="Para qué">Publicar en varias redes y responder comentarios</td><td data-l="Nunca solo">Publicar</td></tr>
+                <tr><td data-l="Conector"><b>Higgsfield</b></td><td data-l="Para qué">Imágenes y tomas de video con IA</td><td data-l="Nunca solo">Gastar créditos sin preguntar</td></tr>
+                <tr><td data-l="Conector"><b>ElevenLabs</b></td><td data-l="Para qué">Transcribir audio y voz</td><td data-l="Nunca solo">Clonar una voz</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-4">
+        <div class="tip-cab"><div class="num">4</div><h3>Un reporte que se hace solo cada lunes</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">El lunes por la mañana ya hay un reporte esperándome: qué funcionó la semana pasada y tres ideas para esta. Yo apruebo y sigo.</p>
+            <p>Así armé el calendario de contenido en mi trabajo: el agente lo deja listo y una persona aprueba. En Claude eso se llama tarea programada. Corre en la nube, así que tu computador puede estar apagado.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>Escribe el prompt como si fuera para una persona nueva: qué leer, qué entregar y en qué formato.</li>
+              <li>Córrelo una vez a mano. Si el resultado sirve, escribe <code>/schedule</code> en esa misma conversación y escoge el día y la hora.</li>
+              <li>En los conectores que use, permite el acceso para todas las corridas programadas. Lo que publique o envíe, nunca sin tu aprobación.</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">El prompt de la tarea</span>
+<pre>Cada lunes: lee las métricas de la semana pasada en [Metricool o la hoja donde las guardo]. Dime en tres líneas qué funcionó y qué no, con el dato que lo respalda. Propón tres piezas para esta semana, cada una con su gancho en una frase y el formato. Déjalo como borrador en [Notion o el documento]: yo apruebo antes de publicar. No publiques nada.</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-5">
+        <div class="tip-cab"><div class="num">5</div><h3>Que te pregunte hasta tener la especificación</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">Cuando no tengo claro lo que quiero, no lo pienso yo solo primero. Le pido a Claude que me entreviste hasta que pueda escribir la especificación, y después construye eso, no la versión más pequeña que cumple.</p>
+            <p>Es la misma idea del tip 1, llevada a construir cosas: Claude hace preguntas de opción múltiple sobre lo que no has decidido, y no para hasta que las respuestas suman una especificación. Anthropic lo recomienda tal cual para Claude Code.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>Pega el prompt con lo que quieres construir.</li>
+              <li>Responde las preguntas. Si una no te importa, dilo: eso también es una decisión.</li>
+              <li>Cuando exista <code>SPEC.md</code>, abre una conversación nueva y construye desde ese archivo. Empiezas limpio y con una definición de «terminado» escrita.</li>
+              <li>Guarda el archivo: es contra lo que revisa el tip 7.</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">El prompt</span>
+<pre>Quiero [lo que quieres construir], pero no lo tengo pensado. Entrevístame hasta que puedas escribir la especificación completa: qué hace, qué queda por fuera, los casos raros y cómo sabemos que quedó bien. Hazme preguntas de opción múltiple cuando puedas. Al final escríbela en SPEC.md.</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-6">
+        <div class="tip-cab"><div class="num">6</div><h3>Déjalo trabajar, pero con una prueba que debe pasar</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">Claude Code me dice «listo» y yo le creo, porque antes de decirlo corrió la prueba. Si no tiene nada que correr, «listo» es solo una opinión.</p>
+            <p>Claude se detiene cuando el trabajo parece terminado. Dale algo que devuelva pasa o falla (una prueba, un build, un script que compara la salida) y cierra el ciclo solo: cambia, corre, lee el error, corrige y vuelve a correr. Así lo dejo trabajando sin interrumpirlo.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>Escribe un <code>CLAUDE.md</code> corto en tu proyecto, con los comandos para probar. Es el archivo que Claude Code lee en cada sesión: solo lo que no puede ver en el código.</li>
+              <li>En el prompt, díselo: «corre las pruebas después y sigue hasta que pasen».</li>
+              <li>Pídele evidencia: el comando que corrió y su salida. «Todas las pruebas pasan», sin la salida, no dice nada.</li>
+              <li>Si la prueba no puede fallar nunca, vuélvela un hook (tip 8).</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">El CLAUDE.md mínimo (ejemplo)</span>
+<pre># Comandos
+- Instalar: pnpm install
+- Una sola prueba: pnpm vitest run ruta/al/archivo.test.ts
+- Tipos: pnpm tsc --noEmit
+
+# Convenciones
+- Usa los helpers de errores de src/lib/errors.ts, nunca strings sueltos
+
+# Cuidado
+- Las pruebas de integración necesitan DATABASE_URL, mira .env.example</pre>
+            <span class="l">La frase que lo deja trabajando</span>
+<pre>Haz el cambio. Después corre `pnpm vitest run tests/auth` y sigue hasta que pase. Cuando termines, muéstrame el comando que corriste y su salida, no un resumen.</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-7">
+        <div class="tip-cab"><div class="num">7</div><h3>El revisor que no vio cómo se escribió</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">Nada sale a nombre de la empresa sin pasar por un revisor que no vio cómo se escribió. El que escribe siempre se convence de lo que escribió. El revisor no.</p>
+            <p>En Claude Code eso es un subagente: una conversación aparte, con su propia memoria, que recibe el texto o el cambio y lo compara contra algo escrito. En mi agente de contenido, el revisor compara contra el manual de marca; en código, contra la especificación del tip 5.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>Escribe el revisor como un archivo corto: qué revisa, contra qué y qué reporta.</li>
+              <li>Dale solo lectura. Un revisor que puede editar termina reescribiendo.</li>
+              <li>Dile que omita el estilo. Un revisor al que le pides problemas siempre encuentra alguno; si corriges todos, llenas el texto de parches.</li>
+              <li>Tú apruebas lo que el revisor dejó pasar. Esa parte no se delega.</li>
+            </ol>
+            <p>Y se lo pides así: «Que el revisor compare el guion contra el manual de marca y me diga qué falta».</p>
+          </div>
+          <div class="regalo"><span class="l">El revisor (guárdalo en <code>.claude/agents/revisor.md</code>)</span>
+<pre>---
+name: revisor
+description: Revisa un texto o un cambio contra el manual de marca y la especificación. Úsalo antes de publicar o de abrir el PR.
+tools: Read, Grep, Glob
+---
+Revisas algo que no escribiste tú. Compara lo que te dan con el manual de marca y con la especificación.
+Reporta solo lo que afecta el resultado: un dato sin fuente, una promesa que no se cumple, una regla del manual rota.
+Omite el estilo. No reescribas: señala y explica cada hallazgo en una línea.</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-8">
+        <div class="tip-cab"><div class="num">8</div><h3>Las reglas que no pueden fallar no van en el prompt</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">Mi agente contable no escribe nada en los libros sin que una persona apruebe. Eso no es una frase en el prompt: es un hook. Claude no decide si la cumple, porque no es Claude quien la ejecuta.</p>
+            <p>Hay reglas que Claude cumple casi siempre. Para las que «casi» no sirve, escribirlas en mayúsculas no ayuda: se ponen donde Claude no decide. En Claude Code son los hooks (algo tuyo que corre antes o después de cada acción) y las reglas de permisos (lo que puede y no puede tocar).</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>Separa tus reglas en dos: las preferencias van en <code>CLAUDE.md</code>; las que no admiten excepción van en un hook o en una regla de permisos.</li>
+              <li>No escribas el hook tú: pídeselo. «Escribe un hook que bloquee cualquier edición en la carpeta migrations» funciona, y <code>/hooks</code> te muestra el resultado.</li>
+              <li>Lo que Claude nunca debe leer (claves, <code>.env</code>) va en una regla de <code>deny</code>: aplica en todos los modos.</li>
+              <li>Mantén pocas. Cada hook se dispara alguna vez cuando no debe, y alguien lo mantiene.</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">Dos reglas que no fallan (en <code>.claude/settings.json</code>)</span>
+<pre>{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.local)", "Read(./secrets/**)"]
+  },
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "pnpm tsc --noEmit 1>&amp;2 || exit 2" } ] }
+    ]
+  }
+}</pre>
+            <p>La primera impide que Claude lea tus claves, aunque lo intente con <code>cat</code>. La segunda corre tu chequeo cada vez que Claude intenta terminar: si falla, Claude recibe el error y sigue trabajando hasta que pase.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-9">
+        <div class="tip-cab"><div class="num">9</div><h3>Documentos largos: primero las citas, después la respuesta</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">El asistente que construí para un ministerio responde citando la ley. No es magia: primero busca las citas, después concluye. Con cualquier documento largo puedes hacer lo mismo.</p>
+            <p>Anthropic lo documenta así: el documento va arriba y la pregunta al final, y para textos largos pides las citas relevantes antes de la tarea. Así Claude se concentra en lo que importa e ignora el resto.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>El documento primero, la pregunta de último.</li>
+              <li>Si son varios, cada uno en su etiqueta <code>&lt;documento&gt;</code> con su nombre. Si adjuntas los archivos en vez de pegarlos, el prompt es el mismo sin las etiquetas.</li>
+              <li>Pide las citas textuales dentro de <code>&lt;citas&gt;</code> y la respuesta aparte.</li>
+              <li>Si la respuesta no está en el documento, que lo diga.</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">El prompt</span>
+<pre>&lt;documentos&gt;
+&lt;documento nombre="[nombre del archivo]"&gt;
+[pega aquí el texto]
+&lt;/documento&gt;
+&lt;/documentos&gt;
+
+Primero, busca en los documentos las partes que responden a mi pregunta y cópialas textuales dentro de &lt;citas&gt;, con el nombre del documento. Después, solo con esas citas, responde dentro de &lt;respuesta&gt;. Si la respuesta no está en los documentos, dilo y no la completes con lo que sabes.
+
+Mi pregunta: [la pregunta]</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-10">
+        <div class="tip-cab"><div class="num">10</div><h3>Dale permiso de decir «no sé»</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">Claude no inventa por maldad. Inventa cuando le pides algo que no sabe y no le diste permiso de decir «no sé». Dale el permiso. Mi regla: un dato sin fuente no entra a un texto mío.</p>
+            <p>Anthropic lo pone en una línea: si los datos no alcanzan para concluir, que lo diga en vez de especular. Eso solo baja las invenciones.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>Pon el prompt en las instrucciones de tu Proyecto, para no repetirlo.</li>
+              <li>Pruébalo: pídele cinco datos de tu sector con cifras. Verifica tres en internet y marca cuáles inventó o no podía saber. Es el día 3 de la Guía 01.</li>
+              <li>Lo que venga marcado como aproximado, lo verificas tú antes de publicarlo.</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">El prompt</span>
+<pre>Cuando te pida datos, cifras o fechas: si no estás seguro, di «no lo sé» o «no puedo verificarlo» en vez de completar. Separa lo que sabes de lo que supones. Si un dato viene de un documento que te di, cítalo; si viene de tu memoria, márcalo como aproximado. Nunca inventes una cifra, un nombre ni una fuente para que la respuesta se vea completa.</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-11">
+        <div class="tip-cab"><div class="num">11</div><h3>Tres caminos y una recomendación</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">Cuando le pido a Claude «qué hago», me da una lista. Cuando le pido tres caminos y que me recomiende uno con el porqué, me da una decisión.</p>
+            <p>Es la diferencia entre preguntarle y ponerlo a trabajar. Los caminos tienen que ser distintos de verdad, no tres versiones del mismo, y la recomendación tiene que decir qué tendría que ser cierto para que funcione.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>Dale el contexto de la decisión: qué está en juego, qué restricciones tienes, qué ya descartaste.</li>
+              <li>Pega el prompt.</li>
+              <li>Si te pide un dato, dáselo antes de leer la recomendación.</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">El prompt</span>
+<pre>Dame tres caminos distintos para [la decisión], no variaciones del mismo. Para cada uno: qué gano, qué pierdo y qué tendría que ser verdad para que funcione. Después recomiéndame uno y dime por qué, en tres frases. Si te falta un dato para decidir, pregúntamelo antes de responder.</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="tip" id="tip-12">
+        <div class="tip-cab"><div class="num">12</div><h3>Dos palabras: «sé ambicioso»</h3></div>
+        <div class="tip-body">
+          <div>
+            <p class="res">Claude construye la versión más pequeña que cumple con lo que pediste. No por flojo: porque no sabe cuánto esperabas. Dos palabras lo cambian.</p>
+            <p>Anthropic lo explica en la guía de Claude Code: Claude lee una petición de forma conservadora, y «sé ambicioso» le dice el alcance, que solo tú conoces. Funciona igual para un texto, una hoja de cálculo o una presentación.</p>
+            <span class="l">Hazlo así</span>
+            <ol>
+              <li>Di qué incluye la versión completa: los casos raros, el flujo entero, lo que sigue después.</li>
+              <li>Di «sé ambicioso» y lista lo que no quieres que falte.</li>
+              <li>Si te pasas, recortar es fácil. Agregar después cuesta más.</li>
+            </ol>
+          </div>
+          <div class="regalo"><span class="l">Dos ejemplos</span>
+<pre>Construye la página de ajustes a partir del boceto. Sé ambicioso: estados vacíos y de error, el flujo de guardar conectado, navegación con teclado, no solo el diseño.</pre>
+<pre>Escribe la propuesta para [cliente]. Sé ambicioso: incluye el ejemplo con sus números, la objeción más común y cómo la respondo, y el siguiente paso con fecha, no solo la idea.</pre>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="band alt" id="g2-hoy">
+  <div class="wrap hoy-g">
+    <div>
+      <span class="etq">Qué haces hoy</span>
+      <h2>Haz hoy el tip 1</h2>
+      <p class="entrada">Pega el prompt de la entrevista y pídele a Claude el próximo texto que tenías que escribir de todas formas. Es gratis y lo terminas hoy mismo.</p>
+      <p>Las próximas guías salen en este blog. Para enterarte cuando salgan, sígueme en LinkedIn.</p>
+      <div class="botones" style="margin-top:20px"><a class="btn btn-marca" href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">Sígueme en LinkedIn</a><a class="btn btn-linea" href="#guia-01">Leer la Guía 01</a></div>
+    </div>
+    <div class="cierre-card">
+      <p class="cierre">Guárdala. Ahora te toca a ti.</p>
+      <div class="banda">
+        <svg class="ruta" width="40" height="25" viewBox="0 0 160 100" aria-hidden="true"><rect class="a" x="0" y="76" width="24" height="24" rx="5"/><rect class="a" x="34" y="57" width="24" height="24" rx="5"/><rect class="a" x="68" y="38" width="24" height="24" rx="5"/><rect class="b" x="102" y="19" width="24" height="24" rx="5"/><rect class="c" x="136" y="0" width="24" height="24" rx="5"/></svg>
+        <div><div class="n">Soy Santiago.</div><span class="l">Ayudo a equipos a trabajar con IA sin enredarse.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="g2-fuentes">
+  <div class="wrap">
+    <span class="etq">Fuentes</span>
+    <p class="fuentes-nota">Leídas el 25 de noviembre de 2026.</p>
+    <ul class="fuentes">
+      <li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Prompting best practices</a>: contexto, ejemplos, etiquetas, documentos largos y citas, autoverificación.</li>
+      <li>Anthropic, <a href="https://claude.com/resources/articles/best-practices-for-prompt-engineering" rel="noopener">Best practices for prompt engineering for 2026</a>: instrucciones claras, encadenar prompts, permiso de decir «no sé».</li>
+      <li>Anthropic, <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>: la entrevista hasta la especificación, CLAUDE.md, el chequeo que debe pasar, hooks y reglas de permisos, el revisor, «sé ambicioso».</li>
+      <li>Centro de ayuda de Claude, <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" rel="noopener">Get started with Claude Cowork</a>: Proyectos, conectores, modos y tareas programadas.</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="band sigue-b" aria-label="Sigue leyendo">
+  <div class="wrap sigue">
+    <a href="#guia-01"><span class="k">¿Empiezas de cero? La Guía 01</span><span class="t">De cero a tu propio agente de contenido en 14 semanas</span></a>
+    <a href="#recorrido"><span class="k">Quién escribe</span><span class="t">Mi recorrido, de Cartago a Montreal</span></a>
+  </div>
+</nav>
+
+</article>
+
+</main>
+
+<footer class="band pie sobre-marca">
+  <div class="wrap pie-in">
+    <a class="marca" href="#inicio" aria-label="Santiago Brochero, ir al inicio">
+      <svg class="ruta" width="38" height="24" viewBox="0 0 160 100" aria-hidden="true"><rect class="a" x="0" y="76" width="24" height="24" rx="5"/><rect class="a" x="34" y="57" width="24" height="24" rx="5"/><rect class="a" x="68" y="38" width="24" height="24" rx="5"/><rect class="b" x="102" y="19" width="24" height="24" rx="5"/><rect class="c" x="136" y="0" width="24" height="24" rx="5"/></svg>
+      <span><span class="n">Santiago Brochero</span><span class="l">IA sin enredos.</span></span>
+    </a>
+    <p class="pie-firma">Soy Santiago. Ayudo a equipos a trabajar con IA sin enredarse. Montreal, 2026.</p>
+    <nav class="pie-nav" aria-label="Enlaces">
+      <a href="#guia-01">Guía 01</a>
+      <a href="#guia-02">Guía 02</a>
+      <a href="#recorrido">Recorrido</a>
+      <a href="https://www.linkedin.com/in/santiago-brochero-alzate/" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/santiagobrocheroa-del" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+
+<script>
+{
+  // Vistas: el inicio y cada guía. La dirección #nombre abre la vista que contiene ese id.
+  const vistas = [...document.querySelectorAll('[data-view]')];
+  const inicio = vistas[0];
+  const enlacesNav = [...document.querySelectorAll('.nav a[data-nav]')];
+  const guardado = {};
+  let actual = null;
+
+  const ir = () => {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ''; }
+    const destino = /^[A-Za-z0-9-]+$/.test(id) ? document.getElementById(id) : null;
+    const vista = (destino && destino.closest('[data-view]')) || inicio;
+    const cambia = vista !== actual;
+    if (actual && cambia) guardado[actual.id] = window.scrollY;
+    vistas.forEach(v => { v.hidden = v !== vista; });
+    actual = vista;
+    const enGuia = vista !== inicio;
+    enlacesNav.forEach(a => {
+      if (enGuia && a.dataset.nav === 'guias') a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (destino && destino !== vista) {
+      destino.scrollIntoView();
+    } else if (cambia) {
+      window.scrollTo(0, destino ? 0 : (guardado[vista.id] || 0));
+      const h = vista.querySelector('h1');
+      if (h && destino) { try { h.focus({ preventScroll: true }); } catch (e) {} }
+    }
+  };
+  window.addEventListener('hashchange', ir);
+  ir();
+
+  // El recorrido: la escalera se llena al bajar por la línea de tiempo.
+  const escalera = document.getElementById('escalera');
+  const hitos = [...document.querySelectorAll('.hito')];
+  const anio = document.getElementById('esc-anio');
+  const titulo = document.getElementById('esc-titulo');
+  if (escalera && anio && titulo && hitos.length && 'IntersectionObserver' in window) {
+    const pasos = [...escalera.querySelectorAll('i')];
+    const marcar = k => {
+      pasos.forEach((p, i) => { p.className = i < k ? '' : i === k ? 'on' : 'pend'; });
+      anio.textContent = hitos[k].dataset.anio || '';
+      titulo.textContent = hitos[k].dataset.titulo || '';
+    };
+    const vigia = new IntersectionObserver(entradas => {
+      entradas.forEach(e => { if (e.isIntersecting) marcar(hitos.indexOf(e.target)); });
+    }, { rootMargin: '-42% 0px -52% 0px' });
+    hitos.forEach(h => vigia.observe(h));
+  }
+
+  // Un botón para copiar cada prompt.
+  document.querySelectorAll('.regalo pre').forEach(pre => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copiar';
+    b.textContent = 'Copiar';
+    let reloj = 0;
+    b.addEventListener('click', async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(pre.textContent); ok = true; } catch (e) { ok = false; }
+      if (!ok) {
+        const sel = window.getSelection();
+        const rango = document.createRange();
+        rango.selectNodeContents(pre);
+        sel.removeAllRanges();
+        sel.addRange(rango);
+      }
+      b.textContent = ok ? 'Copiado' : 'Quedó seleccionado: cópialo';
+      clearTimeout(reloj);
+      reloj = setTimeout(() => { b.textContent = 'Copiar'; }, 2400);
+    });
+    pre.after(b);
+  });
+}
+</script>
+</body>
+</html>
